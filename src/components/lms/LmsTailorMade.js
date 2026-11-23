@@ -2,8 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import {
+  Activity,
   Building2,
   CalendarCheck,
+  Camera,
+  CloudUpload,
   ChartColumn,
   ClipboardList,
   Folder,
@@ -11,8 +14,10 @@ import {
   HeartPulse,
   Landmark,
   Laptop,
+  ListChecks,
   MonitorPlay,
   Palette,
+  PencilRuler,
   PenTool,
   Plug,
   ShieldCheck,
@@ -77,6 +82,12 @@ const icons = {
   // SMS page
   collaboration: Users,
   attendance: CalendarCheck,
+  // ZAAR page
+  templates: PencilRuler,
+  tasks: ListChecks,
+  liveData: Activity,
+  offlineSync: CloudUpload,
+  geoPhotos: Camera,
 };
 
 // One slot per position; each slot holds a card from both sets, stacked in the same grid cell, so

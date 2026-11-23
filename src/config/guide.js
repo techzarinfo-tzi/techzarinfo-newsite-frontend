@@ -88,6 +88,47 @@ export const guideSteps = {
     mood: "wave",
     text: "Ready when you are! Start a project or book a free demo, I'll be right here.",
   },
+  // ZAAR (Field Reporting App) page
+  zaarHero: {
+    side: "left",
+    mood: "wave",
+    text: "Hi, I'm your TZI AI guide! Let's build a field reporting app that keeps your teams in sync.",
+  },
+  zaarFeatures: {
+    side: "right",
+    mood: "point",
+    text: "Scheduling, real-time reports and live monitoring: keep scrolling to see each one stack up.",
+  },
+  zaarTailorMade: {
+    side: "left",
+    mood: "hop",
+    text: "Custom templates, task tracking and live data from the field, built around your construction projects.",
+  },
+  zaarBenefits: {
+    side: "right",
+    mood: "point",
+    text: "Priorities, simpler reporting and historical trends: here's what ZAAR adds to your field operations.",
+  },
+  zaarOperations: {
+    side: "left",
+    mood: "boost",
+    text: "Live reports, connected data, sharp analytics and smooth scheduling, all in one field app.",
+  },
+  zaarTools: {
+    side: "right",
+    mood: "boost",
+    text: "HTML, CSS, JavaScript, PHP, MySQL and CodeIgniter: the tools behind every Zaar app we build.",
+  },
+  zaarIndustries: {
+    side: "left",
+    mood: "point",
+    text: "Hover or tap a card to flip it and see how field reporting helps that industry.",
+  },
+  zaarAdvantages: {
+    side: "right",
+    mood: "hop",
+    text: "Hover a card to fan it out: five ways field reporting software pays off.",
+  },
   // Industries page
   industriesSphere: {
     side: "left",

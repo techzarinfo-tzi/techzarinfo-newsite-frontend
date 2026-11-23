@@ -66,7 +66,7 @@ export const productsMenu = {
     { name: "CRM", description: "Customer Relationship Management", href: "/custom-crm-solutions" },
     { name: "CMMS", description: "Computerized Maintenance Management", href: "/cmms-application" },
     { name: "SMS", description: "Student Management System", href: "/school-management-system-software" },
-    { name: "ZAAR", description: "Field Reporting Solution", href: "/products/field-report" },
+    { name: "ZAAR", description: "Field Reporting Solution", href: "/field-reporting-app-development" },
   ],
 };
 

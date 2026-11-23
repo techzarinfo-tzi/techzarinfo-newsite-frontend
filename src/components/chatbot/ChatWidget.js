@@ -474,8 +474,8 @@ export default function ChatWidget() {
             </p>
           </div>
         </div>
-      </div>
-
+      </div>  
+                                                            
       <button
         ref={launcherRef}
         type="button"

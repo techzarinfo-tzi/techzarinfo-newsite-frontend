@@ -45,13 +45,33 @@ const outcomes = [
 // server-rendered in its start state (data-inview=false), so nothing flashes before the script runs.
 // Hover (pointer devices): the card lifts and its arrow nudges right.
 export default function CmmsDataAction() {
+  return (
+    <DataActionSection
+      guide="cmmsDataAction"
+      title="What Happens When Our CMMS Development Solutions Turn Data into Action"
+      text={
+        <>
+          Our CMMS development solutions are not just about implementing software into your industry -
+          they are about bringing measurable value to your maintenance operations. Our CMMS software
+          developers don&apos;t simply hand over the software; they help your team understand,
+          configure, and use the system effectively
+        </>
+      }
+      outcomes={outcomes}
+    />
+  );
+}
+
+// Shared with other pages (e.g. ZAAR): pass the heading, intro and four cards shaped like
+// `outcomes` above. uppercaseTitles: card titles in capitals (the CMMS design) or as written.
+export function DataActionSection({ guide, title, text, outcomes: cards, uppercaseTitles = true }) {
   const sectionRef = useRef(null);
   const inView = useInView(sectionRef);
 
   return (
     <section
       ref={sectionRef}
-      data-guide="cmmsDataAction"
+      data-guide={guide}
       data-inview={inView}
       className="cmms-act bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
     >
@@ -62,33 +82,34 @@ export default function CmmsDataAction() {
       <div className="mx-auto max-w-[1215px]">
         <div className="max-w-[865px]">
           <h2 className="act-anim act-rise text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
-            What Happens When Our CMMS Development Solutions Turn Data into Action
+            {title}
           </h2>
           <p
             className="act-anim act-rise mt-4 text-[15px] leading-normal text-[#002461] sm:text-base lg:mt-8 lg:text-xl"
             style={{ "--i": 1 }}
           >
-            Our CMMS development solutions are not just about implementing software into your industry -
-            they are about bringing measurable value to your maintenance operations. Our CMMS software
-            developers don&apos;t simply hand over the software; they help your team understand,
-            configure, and use the system effectively
+            {text}
           </p>
         </div>
 
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
-          {outcomes.map(({ Icon, title, text, tint, tile }, i) => (
+          {cards.map(({ Icon, title: cardTitle, text: cardText, tint, tile }, i) => (
             <li
-              key={title}
+              key={cardTitle}
               className={`act-anim act-card group flex flex-col rounded-2xl border border-white bg-linear-to-b p-6 shadow-[0_10px_30px_-18px_rgba(0,36,97,0.25)] lg:min-h-[339px] lg:p-[clamp(20px,1.7vw,26px)] ${tint}`}
               style={{ "--i": i }}
             >
               <span aria-hidden="true" className={`act-tile flex size-14 items-center justify-center rounded-xl lg:size-16 ${tile}`}>
                 <Icon strokeWidth={2} className="size-7 lg:size-8" />
               </span>
-              <h3 className="mt-6 text-[15px] font-semibold uppercase leading-snug tracking-wide text-[#0b1a33] lg:mt-7 lg:text-base">
-                {title}
+              <h3
+                className={`mt-6 font-semibold leading-snug text-[#0b1a33] lg:mt-7 ${
+                  uppercaseTitles ? "text-[15px] uppercase tracking-wide lg:text-base" : "text-base lg:text-lg"
+                }`}
+              >
+                {cardTitle}
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#5b6a85] lg:text-[15px]">{text}</p>
+              <p className="mt-3 text-sm leading-relaxed text-[#5b6a85] lg:text-[15px]">{cardText}</p>
               <span
                 aria-hidden="true"
                 className="mt-auto pt-6"
