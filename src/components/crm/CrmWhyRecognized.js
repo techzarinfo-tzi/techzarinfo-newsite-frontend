@@ -63,8 +63,7 @@ export default function CrmWhyRecognized() {
           className="why-anim why-rise mt-3 max-w-[540px] text-[15px] leading-snug text-[#002461] sm:text-base lg:mt-2 lg:text-xl lg:leading-[1.25]"
           style={{ "--i": 1 }}
         >
-          Techzarinfo is a top-rated CRM software development company that brings its own TZI CRM
-          product
+          As a leading CRM software development company, we offer TZI CRM to help you manage everything in one place.
         </p>
 
         <ul className="mt-10 grid gap-x-[30px] gap-y-8 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-[83px]">

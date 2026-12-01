@@ -37,7 +37,19 @@ export default function CryptoRevenue() {
       guide="cryptoRevenue"
       title="How Does a Cryptocurrency Exchange Make Money for Entrepreneurs?"
       titleWidth="max-w-[820px]"
-      text="Build a profitable cryptocurrency exchange with multiple revenue streams from day one"
+      text={
+        <>
+          Build a profitable{" "}
+          <a
+            href="https://www.techzarinfo.com/blogs/top-revenue-models-for-crypto-exchange-development-in-usa"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            cryptocurrency exchange with multiple revenue streams
+          </a>{" "}
+          from day one
+        </>
+      }
       services={streams}
     />
   );

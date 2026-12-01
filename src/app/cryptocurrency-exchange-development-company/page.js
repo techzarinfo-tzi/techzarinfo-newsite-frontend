@@ -17,7 +17,15 @@ const path = "/cryptocurrency-exchange-development-company";
 export const metadata = withSeo({
   title: "Cryptocurrency Exchange Development Company",
   description:
-    "Techzarinfo is a cryptocurrency exchange development company that builds high-end trading platforms with bank-grade security, a lightning-fast trading engine and real launch experience.",
+    " Techzarinfo is a  leading cryptocurrency exchange development company, offers custom exchange development at an affordable cost.",
+  keywords: [
+    "cryptocurrency exchange development company",
+    " cryptocurrency exchange software development",
+    "cryptocurrency exchange platform development company",
+    " crypto exchange software solutions",
+    "cryptocurrency exchange software solution provider",
+
+  ],
   alternates: {
     canonical: path,
   },

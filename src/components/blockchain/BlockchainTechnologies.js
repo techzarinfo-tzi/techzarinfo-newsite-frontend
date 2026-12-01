@@ -20,7 +20,19 @@ export default function BlockchainTechnologies() {
     <TechEngineSection
       guide="bcTech"
       title="Technologies We Use for Blockchain Application Development"
-      intro="We leverage the latest blockchain platforms and technologies."
+      intro={
+        <>
+          Our{" "}
+          <a
+            href="https://www.techzarinfo.com/blogs/hire-a-blockchain-developer"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            blockchain developers
+          </a>{" "}
+          use the latest tools &amp; technologies for blockchain application development.
+        </>
+      }
       tools={tools}
       tileSize="clamp(48px,14vw,84px)"
     />

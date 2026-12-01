@@ -7,26 +7,31 @@
  * masked to an overlapping band; together they read as one continuous gradient of blur.
  */
 
-.bottom-blur {
+/* Strip height lives on :root so pinned, full-screen sections can keep their content clear of it
+   (see ServiceSequence's stage padding). */
+:root {
   --bb-h: clamp(64px, 12vh, 112px);
+}
+
+@media (min-width: 640px) {
+  :root {
+    --bb-h: clamp(80px, 14vh, 140px);
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --bb-h: clamp(96px, 16vh, 180px);
+  }
+}
+
+.bottom-blur {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   height: var(--bb-h);
   z-index: 40; /* under the navbar (z-50), the AI guide (z-45) and the chat widget (z-70) */
   pointer-events: none;
-}
-
-@media (min-width: 640px) {
-  .bottom-blur {
-    --bb-h: clamp(80px, 14vh, 140px);
-  }
-}
-
-@media (min-width: 1024px) {
-  .bottom-blur {
-    --bb-h: clamp(96px, 16vh, 180px);
-  }
 }
 
 .bottom-blur > span {

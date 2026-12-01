@@ -46,15 +46,12 @@ export default function MarketingHero() {
       <div className="relative z-10 grid grid-cols-1 items-center gap-10 pt-28 pb-12 sm:pt-32 lg:min-h-[clamp(600px,52.8vw,800px)] lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-x-[4vw] lg:pt-[clamp(110px,8.5vw,130px)] lg:pb-[clamp(32px,3vw,48px)]">
         <div className="px-4 text-center sm:px-6 lg:pl-[clamp(2rem,10.35vw,11rem)] lg:pr-0 lg:text-left">
           <h1 className="erp-hero-line mx-auto max-w-[16em] text-[32px] font-medium leading-[1.2] tracking-tight text-balance text-[#002461] sm:text-[40px] lg:mx-0 lg:text-[clamp(40px,3.35vw,52px)]">
-            Digital Marketing Company in Chennai That Drives Real Growth
-          </h1>
+            Digital Marketing Agency in India          </h1>
           <p
             className="erp-hero-line mx-auto mt-4 max-w-xl text-base leading-snug text-[#002461] sm:text-lg lg:mx-0 lg:max-w-[600px] lg:text-[clamp(17px,1.3vw,20px)]"
             style={{ "--d": "0.12s" }}
           >
-            Techzarinfo is a digital marketing company in Chennai helping businesses grow through SEO,
-            Google Ads, Meta Ads, and social media marketing focused on visibility, qualified leads,
-            and conversions.
+            Techzarinfo is a digital marketing agency in India helping businesses grow through SEO, Google Ads, Meta Ads, and social media marketing. We focus on improving online visibility, generating qualified leads, and driving conversions.
           </p>
 
           <HeroButtonGroup className="erp-hero-line" style={{ "--d": "0.24s" }}>
@@ -88,9 +85,8 @@ export default function MarketingHero() {
                 width={524}
                 height={715}
                 preload={i === 0}
-                className={`col-start-1 row-start-1 h-auto w-full transition-opacity duration-700 ease-in-out ${
-                  i === active ? "opacity-100" : "opacity-0"
-                }`}
+                className={`col-start-1 row-start-1 h-auto w-full transition-opacity duration-700 ease-in-out ${i === active ? "opacity-100" : "opacity-0"
+                  }`}
               />
             ))}
           </div>

@@ -13,12 +13,18 @@ import { withSeo } from "@/lib/seo";
 const path = "/ecommerce-website-development-company-in-india";
 
 export const metadata = withSeo({
-  title: "E-commerce Development Company in India",
+  title: "E-commerce Development Company in India | Techzarinfo ",
   description:
-    "Launch a high-performing e-commerce website built around your brand and business goals. We develop scalable online stores with seamless shopping experiences.",
+    " Build a feature-rich online store with Techzarinfo, a trusted e-commerce development company in India. Get custom solutions that drive sales & business growth. ",
+  keywords: [
+    " Ecommerce website development company",
+    "Ecommerce website development services",
+    "Ecommerce development solutions",
+
+  ],
   alternates: {
     canonical: path,
-  },
+  },       
 });
 
 export default function EcommerceWebsiteDevelopmentPage() {

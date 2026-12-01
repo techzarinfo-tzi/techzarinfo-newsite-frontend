@@ -15,7 +15,16 @@ const path = "/smart-digital-banking-solution";
 export const metadata = withSeo({
   title: "Digital Banking & Neobank Development Company",
   description:
-    "Our digital banking and neobank development services help banks and fintech startups launch secure, scalable platforms using mobile apps, real-time payments, and AI automation.",
+    "TechZar builds secure digital banking and neobank platforms for banks and fintechs, with mobile banking apps, real-time payments and AI-powered automation.",
+  keywords: [
+    "digital banking solutions",
+    "neobank development company",
+    "digital banking software development",
+    "mobile banking app development",
+    "fintech software development",
+    "banking app development company",
+    "real-time payment solutions",
+  ],
   alternates: {
     canonical: path,
   },

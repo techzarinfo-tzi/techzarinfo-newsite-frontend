@@ -1,5 +1,6 @@
 import Image from "next/image";
 import HeroButton, { HeroButtonGroup } from "@/components/common/HeroButton";
+import { DEMO_URL } from "@/config/demo";
 import HeroGraphic from "./HeroGraphic";
 import StatsRow from "./StatsRow";
 
@@ -40,7 +41,7 @@ export default function Hero() {
               <HeroButton
                 tone="home"
                 label="Schedule a Demo"
-                href="/demo"
+                href={DEMO_URL}
                 variant="secondary"
               />
             </HeroButtonGroup>

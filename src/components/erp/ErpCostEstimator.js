@@ -28,7 +28,7 @@ const QUESTIONS = [
     key: "modules",
     title: "Which Module Do You Want to Connect?",
     multiple: true,
-    options: ["CRM", "HRMS", "Payroll", "Accounting & Finance", "Manufacturing", "Other"],
+    options: ["CRM", "HRMS", "Payroll", "Accounting & Finance", "Manufacturing with Inventory & Warehouse", "Other"],
     error: "Please choose at least one module",
   },
   {

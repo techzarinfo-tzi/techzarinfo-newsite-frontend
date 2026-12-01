@@ -111,6 +111,7 @@ function timelineLength(count, timing) {
 export default function ServiceSequence({ services, title }) {
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
+  const captionRefs = useRef([]);
   const presetRef = useRef(TIMING.desktop);
   const initialTimelineEnd = timelineLength(services.length, TIMING.desktop);
 
@@ -168,7 +169,7 @@ export default function ServiceSequence({ services, title }) {
         el.style.opacity = String(opacity);
         el.style.zIndex = String(zIndex);
         const reveal = String(revealOpacity(s));
-        const caption = el.querySelector('[data-seq="caption"]');
+        const caption = captionRefs.current[i];
         if (caption) caption.style.opacity = reveal;
         const face = el.querySelector('[data-seq="reveal"]');
         if (face) face.style.opacity = reveal;
@@ -208,11 +209,11 @@ export default function ServiceSequence({ services, title }) {
       window.removeEventListener("resize", onResize);
       ro.disconnect();
       track.classList.remove("svc-pinned");
-      cards.forEach((el) => {
+      cards.forEach((el, i) => {
         el.style.transform = "";
         el.style.opacity = "";
         el.style.zIndex = "";
-        const caption = el.querySelector('[data-seq="caption"]');
+        const caption = captionRefs.current[i];
         if (caption) caption.style.opacity = "";
         const face = el.querySelector('[data-seq="reveal"]');
         if (face) face.style.opacity = "";
@@ -228,7 +229,7 @@ export default function ServiceSequence({ services, title }) {
           scroll-driven animation instead of the cards alone sticking to the top edge. */}
       <div
         data-seq="stage"
-        className="sticky top-0 flex min-h-svh flex-col items-center justify-center gap-8 px-4 py-8 sm:gap-10 sm:px-6 lg:gap-12 lg:px-8 [perspective:1600px]"
+        className="sticky top-0 flex min-h-svh flex-col items-center justify-center gap-8 px-4 pt-8 pb-[max(2rem,var(--bb-h,2rem))] sm:gap-10 sm:px-6 lg:gap-12 lg:px-8 [perspective:1600px]"
       >
         {title && <div className="mx-auto w-full max-w-[1320px]">{title}</div>}
         <ul data-seq="stack" className="relative mx-auto w-full max-w-[380px] list-none p-0">
@@ -250,6 +251,27 @@ export default function ServiceSequence({ services, title }) {
             );
           })}
         </ul>
+        {/* Front card's caption, kept outside the stack: the layers behind the front card peek
+            out below it, so a caption inside each card would sit on top of those edges. Captions
+            share one slot and cross-fade with the cards (opacity set by the scroll loop). */}
+        <div
+          data-seq="captions"
+          className="relative mx-auto -mt-2 grid w-full max-w-[380px] place-items-center pt-6 sm:-mt-4 sm:pt-8"
+        >
+          {services.map((service, i) => (
+            <p
+              key={service.title}
+              ref={(el) => (captionRefs.current[i] = el)}
+              data-seq="caption"
+              style={{ opacity: revealOpacity(i) }}
+              className="col-start-1 row-start-1 flex items-center gap-3 text-center text-[18px] font-semibold leading-[1.3] tracking-[-0.01em] text-[#1163B8] sm:text-[20px]"
+            >
+              <span aria-hidden="true" className="h-px w-6 bg-[#1163B8]/40" />
+              {service.title}
+              <span aria-hidden="true" className="h-px w-6 bg-[#1163B8]/40" />
+            </p>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -279,20 +301,14 @@ function CardInner({ image, title, content, revealOpacity = 1 }) {
             <h3 className="text-[clamp(14px,4.5cqw,30px)] font-semibold leading-[1.2] text-white">
               {title}
             </h3>
-            <p className="mt-1.5 text-[clamp(11px,3cqw,20px)] leading-[1.4] text-white/90">
-              {content}
-            </p>
+            {content && (
+              <p className="mt-1.5 text-[clamp(11px,3cqw,20px)] leading-[1.4] text-white/90">
+                {content}
+              </p>
+            )}
           </div>
         </div>
       </div>
-
-      <p
-        data-seq="caption"
-        style={{ opacity: revealOpacity }}
-        className="mt-4 text-center text-[18px] font-medium text-[#1163B8] sm:text-[20px]"
-      >
-        {title}
-      </p>
     </div>
   );
 }

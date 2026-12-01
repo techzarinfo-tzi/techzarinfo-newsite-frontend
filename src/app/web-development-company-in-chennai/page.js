@@ -53,6 +53,7 @@ const WEB_TECH = [
 ].map((tool, i, all) => ({ ...tool, low: i % 2 === 0, slot: (i * 4) % all.length }));
 import { ChartColumn, Handshake, Layers, LifeBuoy, Settings, ShieldCheck, TrendingUp, UserStar } from "lucide-react";
 import { withSeo } from "@/lib/seo";
+import { DEMO_URL } from "@/config/demo";
 
 // "Why Choose Techzarinfo for Website Development?": the LMS page's tilted cards that drive sideways
 // on scroll (common/FeatureDriveSection.js), with this page's heading and eight points
@@ -110,7 +111,17 @@ const path = "/web-development-company-in-chennai";
 export const metadata = withSeo({
   title: "Website Development Company in Chennai",
   description:
-    "Build a powerful digital presence with custom websites and web applications designed around your business goals, from startup platforms and enterprise applications to e-commerce stores and SaaS products.",
+    "TechZar is a website development company in Chennai building custom websites, web applications, e-commerce stores and SaaS products that drive business growth.",
+  keywords: [
+    "website development company in Chennai",
+    "web development company in Chennai",
+    "web design company in Chennai",
+    "custom website development",
+    "web application development",
+    "SaaS development company",
+    "responsive website design",
+    "corporate website development",
+  ],
   alternates: {
     canonical: path,
   },
@@ -137,10 +148,10 @@ export default function WebDevelopmentCompanyPage() {
         description="Build a powerful digital presence with custom websites and web applications designed around your business goals. From startup platforms and enterprise applications to e-commerce stores and SaaS products, we deliver end-to-end website solutions that support growth, improve efficiency, and create better customer experiences."
         buttons={[
           { label: "Get a Free Quote", href: "/contact-us" },
-          { label: "Book a Free Consultation", href: "/contact-us", variant: "secondary" },
+          { label: "Book a Free Consultation", href: DEMO_URL, variant: "secondary" },
         ]}
         image={{
-          src: "/service/website-page/hero/website-hero.webp",
+          src: "/service/website-page/hero/web-dev-hero.png",
           alt: "A desktop monitor showing a modern website with the headline 'Build something great, together.'",
           width: 1320,
           height: 1056,

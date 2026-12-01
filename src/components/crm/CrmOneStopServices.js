@@ -95,8 +95,7 @@ export default function CrmOneStopServices() {
           One-Stop CRM Software Development Services
         </h2>
         <p className="mx-auto mt-3 max-w-[560px] text-center text-[15px] leading-normal text-[#4b5563] sm:text-base lg:text-lg">
-          Every business manages customers differently, which is why a one-size-fits-all CRM may not
-          deliver the results you expect.
+          Our CRM development services deliver industry-specific solutions for sales management, customer relationships, business automation, and streamlined operations.
         </p>
 
         <ul className="mx-auto mt-10 flex max-w-[1026px] flex-col gap-5 sm:mt-12 lg:mt-[88px] lg:gap-9">
@@ -117,9 +116,8 @@ function ServiceCard({ title, text, image, reverse }) {
     <li
       ref={ref}
       data-inview={inView}
-      className={`crm-os flex flex-col gap-5 rounded-xl bg-[#e3f2fd] p-3 sm:items-center sm:gap-6 sm:p-2.5 lg:gap-6 lg:p-3 ${
-        reverse ? "sm:flex-row-reverse" : "sm:flex-row"
-      }`}
+      className={`crm-os flex flex-col gap-5 rounded-xl bg-[#e3f2fd] p-3 sm:items-center sm:gap-6 sm:p-2.5 lg:gap-6 lg:p-3 ${reverse ? "sm:flex-row-reverse" : "sm:flex-row"
+        }`}
     >
       <div className="relative mx-auto aspect-square w-full max-w-[313px] shrink-0 overflow-hidden rounded-lg bg-white sm:mx-0 sm:w-[220px] md:w-[260px] lg:w-[313px]">
         {image && (

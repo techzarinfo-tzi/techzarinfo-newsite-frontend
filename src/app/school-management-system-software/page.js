@@ -13,9 +13,15 @@ import { withSeo } from "@/lib/seo";
 const path = "/school-management-system-software";
 
 export const metadata = withSeo({
-  title: "School Management System",
+  title: " School Management System Software | Techzarinfo ",
   description:
-    "Simplify school operations, automate daily tasks, and keep your entire school connected with one smart platform: Techzarinfo's school management system for modern education.",
+    " Simplify admissions, attendance, examinations, fee collection & parent communication with a school management system built for modern educational institutions.",
+  keywords: [
+    "School management system",
+    "Best school management software",
+    "Education management software",
+
+  ],
   alternates: {
     canonical: path,
   },

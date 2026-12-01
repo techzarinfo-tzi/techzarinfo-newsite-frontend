@@ -86,7 +86,21 @@ const erpServices = [
   {
     icon: "construction",
     title: "Construction ERP Software Development",
-    text: "One delayed shipment, one missed deadline - and suddenly the whole project's timeline is out of track. Our ERP is completely built for construction's moving pieces, this keeps projects, resources, and timelines properly.",
+    text: (
+      <>
+        One delayed shipment, one missed deadline - and suddenly the whole
+        project's timeline is out of track. Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/how-erp-software-improves-project-management-for-construction-companies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          construction ERP
+        </a>{" "}
+        brings all project activities together, helping you manage projects,
+        resources, and timelines efficiently.
+      </>
+    ),
     card: "from-[#e4f0ff] to-[#f1f7ff] text-[#002461]",
     tile: "bg-linear-to-b from-[#2b6ee0] to-[#1a58c8] text-white",
     tilt: -6,
@@ -134,9 +148,9 @@ function Card({ service, className = "", style, ...rest }) {
         className={`flex size-11 shrink-0 items-center justify-center rounded-lg shadow-[0_4px_10px_rgba(0,36,97,0.15)] ${service.tile}`}
       >
         {(() => {
-  const Icon = icons[service.icon];
-  return <Icon aria-hidden="true" strokeWidth={1.8} className="size-5" />;
-})()}
+          const Icon = icons[service.icon];
+          return <Icon aria-hidden="true" strokeWidth={1.8} className="size-5" />;
+        })()}
       </span>
       <h3 className="mt-6 text-[22px] font-medium leading-tight lg:mt-[clamp(20px,2.2vw,32px)] lg:text-[clamp(19px,1.75vw,25px)]">
         {service.title}

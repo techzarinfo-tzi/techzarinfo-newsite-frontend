@@ -42,7 +42,7 @@ export default function ErpHero() {
             style={{ "--d": "0.12s" }}
           >
             Every department has its own in-charge, but keeping track of everyone shouldn&apos;t become
-            another daily challenge. A customized ERP brings your teams, data, and daily operations
+            another daily challenge. Our customized ERP brings your teams, data, and daily operations
             together in one place
           </p>
 

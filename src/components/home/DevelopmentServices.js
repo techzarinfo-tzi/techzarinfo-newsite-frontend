@@ -19,6 +19,22 @@ const services = [
     content:
       "We can power your next digital breakthrough with our blockchain development solutions. From decentralized ecosystems to Defi Products etc.",
   },
+    {
+    image: "/home/service/e com.svg",
+    title: "E-commerce",
+    content:
+      "",
+  },  {
+    image: "/home/service/digi marketing.svg",
+    title: "Digital Marketing",
+    content:
+      "",
+  },  {
+    image: "/home/service/mobile-banking.svg",
+    title: "Mobile Banking",
+    content:
+      "",
+  },
 ];
 
 export default function DevelopmentServices() {

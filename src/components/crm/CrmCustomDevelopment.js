@@ -66,9 +66,7 @@ export default function CrmCustomDevelopment() {
           Custom CRM Development With Techzarinfo
         </h2>
         <p className="mx-auto mt-4 max-w-[660px] text-center text-base leading-[1.35] text-[#002461] lg:mt-5 lg:text-[19px] lg:tracking-[-0.01em]">
-          Your business has its own way of selling, managing customers, and driving growth - so your
-          CRM should work around your process, not force you to change it.
-        </p>
+          Your business deserves a CRM that fits your workflow. We deliver custom CRM development tailored to your needs, covering lead management, customer support, and performance tracking.  </p>
 
         <div className="@container relative mx-auto -mt-[clamp(8px,5.5vw,80px)] w-full max-w-[1007px]">
           <Image

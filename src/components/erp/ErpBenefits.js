@@ -32,12 +32,12 @@ const icons = {
 
 // In the design's reading order: left column, right column, row by row
 const erpBenefits = [
-  { icon: "cost", title: "Cost-Effective Solutions", text: "High-quality ERP development at competitive prices" },
-  { icon: "efficiency", title: "Enhanced Efficiency", text: "Automate repetitive tasks to boost productivity and reduce errors" },
-  { icon: "local", title: "Localized Expertise", text: "Deep understanding of regional business needs" },
-  { icon: "roi", title: "Faster ROI", text: "Achieve operational excellence and quicker returns on investment" },
-  { icon: "scale", title: "Scalability", text: "ERP systems designed to grow with your business" },
-  { icon: "security", title: "Data Security & Compliance", text: "Ensure your business data stays protected with your ERP systems" },
+  { icon: "cost", title: "Top ERP Software Developers in India", text: "Our experienced ERP developers build innovative solutions tailored to your business requirements." },
+  { icon: "efficiency", title: "Comprehensive ERP Solutions", text: "We provide end-to-end ERP development services, from planning and implementation to deployment." },
+  { icon: "local", title: "Proven Success", text: "We have delivered customized ERP solutions for clients across diverse industries." },
+  { icon: "roi", title: "Client-Centric Approach", text: "We develop ERP solutions aligned with your business goals to support growth and scalability." },
+  { icon: "scale", title: "Global Reach", text: "We serve businesses across India, Dubai, and other international markets with customized ERP solutions." },
+  { icon: "security", title: "Post-Launch Support", text: "We provide ongoing technical support and maintenance to keep your ERP system running smoothly." },
 ];
 
 // Layout from the 1440px design: centred heading and subtitle over a 2-column grid of six frosted
@@ -51,15 +51,12 @@ export default function ErpBenefits({
   title = (
     <>
       {/* The design's line break from tablets up; phones balance the lines themselves */}
-      Key Benefits of Using Our ERP <br className="hidden md:block" />
-      Development Services
+      Why Techzarinfo is Labelled as the Best ERP Development Company?
     </>
   ),
   children = (
     <>
-      By using our ERP development services, your business can reach new heights in its industry
-      while gaining significant benefits such as streamlined operations, and smarter{" "}
-      <span className="whitespace-nowrap">decision-making.</span>
+      Make your business operations in an organized way with our own branded TZI ERP software. Through our white-label solutions, we customize every feature to match your industry needs. Here is the list of factors for choosing as your ERP software development partner.
     </>
   ),
   benefits = erpBenefits,
@@ -109,9 +106,9 @@ export default function ErpBenefits({
               className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-linear-to-b from-[#0d43ae] to-[#082b75] text-white shadow-[0_8px_18px_-8px_rgba(8,43,117,0.7)] lg:size-[70px]"
             >
               {(() => {
-  const Icon = icons[benefit.icon];
-  return <Icon aria-hidden="true" strokeWidth={1.8} className="size-6 lg:size-7" />;
-})()}
+                const Icon = icons[benefit.icon];
+                return <Icon aria-hidden="true" strokeWidth={1.8} className="size-6 lg:size-7" />;
+              })()}
             </span>
             <div>
               <h3 className="text-[17px] font-medium leading-snug text-[#002461] lg:text-[19px]">{benefit.title}</h3>

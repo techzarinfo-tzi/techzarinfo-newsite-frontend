@@ -14,9 +14,20 @@ import { withSeo } from "@/lib/seo";
 const path = "/custom-crm-solutions";
 
 export const metadata = withSeo({
-  title: "CRM Development Company",
+  title: "CRM Development Company | Sales CRM",
   description:
-    "Every client inquiry can be a revenue-driving opportunity. Techzarinfo offers CRM solutions that help businesses manage valuable client relationships more effectively.",
+    "Techzarinfo is a CRM development company offering custom sales CRM software to manage leads, track sales pipelines, automate follow-ups, and improve customer relationships.",
+  keywords: [
+    "crm software development company",
+    "crm development company",
+    "crm software development",
+    "crm development services",
+    "Sales CRM Software",
+    "Lead CRM Software",
+    "Custom CRM development",
+    "Custom CRM development Company",
+    "Sales Lead Management Software",
+  ],
   alternates: {
     canonical: path,
   },

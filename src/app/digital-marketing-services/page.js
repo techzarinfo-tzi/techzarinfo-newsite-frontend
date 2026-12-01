@@ -11,9 +11,17 @@ import { withSeo } from "@/lib/seo";
 const path = "/digital-marketing-services";
 
 export const metadata = withSeo({
-  title: "Digital Marketing Company in Chennai",
+  title: "Digital Marketing Agency in India | Techzarinfo",
   description:
-    "Techzarinfo is a digital marketing company in Chennai helping businesses grow through SEO, Google Ads, Meta Ads, and social media marketing focused on visibility, qualified leads, and conversions.",
+    "Grow your brand beyond traditional marketing. Techzarinfo offers digital marketing solutions covering SEO, Google Ads, Meta Ads, and social media management.",
+  keywords: [
+    "Digital Marketing Agency in India",
+    "Digital Marketing Company in Chennai",
+    "Digital Marketing Services in India",
+    "Digital Marketing Services in Chennai",
+    "Social Media Marketing agency in India",
+  
+  ],
   alternates: {
     canonical: path,
   },

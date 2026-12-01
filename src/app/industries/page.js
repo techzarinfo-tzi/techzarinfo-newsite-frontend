@@ -4,9 +4,19 @@ import { withSeo } from "@/lib/seo";
 const path = "/industries";
 
 export const metadata = withSeo({
-  title: "Industries We Serve",
+  title: "Industries We Serve | Industry Software Solutions",
   description:
-    "Industry solutions from TechZarinfo help your business get the most value from your IT investments: automotive, finance, e-governance, IT, engineering, manufacturing, education, healthcare, sports, media, oil & gas and construction.",
+    "TechZar builds industry-specific software for healthcare, education, finance, manufacturing, oil & gas, construction, automotive, media, e-governance and more.",
+  keywords: [
+    "industry software solutions",
+    "healthcare software development",
+    "education software development",
+    "fintech software development",
+    "manufacturing software solutions",
+    "oil and gas software solutions",
+    "construction software development",
+    "e-governance solutions",
+  ],
   alternates: {
     canonical: path,
   },

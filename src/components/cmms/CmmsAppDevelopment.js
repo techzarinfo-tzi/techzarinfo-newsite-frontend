@@ -91,9 +91,8 @@ function FeatureCard({ title, text, points, link, image, reverse, outlined, copy
   return (
     <li
       data-stack-card
-      className={`relative flex flex-col overflow-hidden rounded-[20px] bg-[#e9f5ff] ${heightClass} lg:flex-row lg:items-center ${
-        outlined ? "border-2 border-[#77a3fa]" : ""
-      } ${reverse ? "lg:justify-end" : ""}`}
+      className={`relative flex flex-col overflow-hidden rounded-[20px] bg-[#e9f5ff] ${heightClass} lg:flex-row lg:items-center ${outlined ? "border-2 border-[#77a3fa]" : ""
+        } ${reverse ? "lg:justify-end" : ""}`}
     >
       <Glows reverse={reverse} />
 
@@ -101,7 +100,7 @@ function FeatureCard({ title, text, points, link, image, reverse, outlined, copy
         className={`relative z-10 px-6 pt-8 sm:px-10 sm:pt-10 lg:p-0 ${
           // Copy column: left 48 / 667 wide, or (mirrored) from 593 to 44 short of the right edge
           copyBox ?? (reverse ? "lg:w-[51.8%] lg:pr-[3.6%]" : "lg:w-[58.1%] lg:pl-[3.9%]")
-        }`}
+          }`}
       >
         <h3 className="text-2xl font-semibold leading-tight tracking-tight text-[#002461] sm:text-[28px] lg:text-[clamp(26px,2.2vw,30px)]">
           {title}
@@ -135,9 +134,8 @@ function FeatureCard({ title, text, points, link, image, reverse, outlined, copy
 
       {/* Mobile: below the copy, at its natural size. Desktop: the design's box on the card. */}
       <div
-        className={`relative mt-8 w-[min(100%,620px)] pb-4 lg:absolute lg:mt-0 lg:pb-0 ${image.box} ${
-          reverse ? "mr-auto" : "ml-auto"
-        }`}
+        className={`relative mt-8 w-[min(100%,620px)] pb-4 lg:absolute lg:mt-0 lg:pb-0 ${image.box} ${reverse ? "mr-auto" : "ml-auto"
+          }`}
       >
         <Image src={image.src} alt={image.alt} width={image.width} height={image.height} className="h-auto w-full" />
       </div>
@@ -152,8 +150,7 @@ export default function CmmsAppDevelopment() {
       title="Maintenance Management App Development Solutions"
       text={
         <>
-          Empowering businesses to streamline maintenance processes, improve asset performance, and ensure
-          operational excellence.
+          From Preventive Care to Spare Parts: Manage It All with Our maintenance management app development solutions.
         </>
       }
       features={features}

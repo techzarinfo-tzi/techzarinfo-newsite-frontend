@@ -13,9 +13,15 @@ import { withSeo } from "@/lib/seo";
 const path = "/corporate-learning-management-system";
 
 export const metadata = withSeo({
-  title: "Learning Management System for Online Training",
+  title: "Learning Management System for Online Training | LMS",
   description:
-    "A powerful Learning Management System (LMS) for online training that streamlines training, tracks learner progress and supports effective skill development.",
+    "Simplify online learning with a powerful Learning Management System. Manage courses, track learner progress, and deliver engaging training anytime, anywhere.",
+  keywords: [
+    "Corporate learning management system",
+    "White label learning management system",
+    "E-learning app development company ",
+   
+  ],
   alternates: {
     canonical: path,
   },

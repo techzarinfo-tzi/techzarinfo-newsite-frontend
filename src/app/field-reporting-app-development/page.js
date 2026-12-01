@@ -8,6 +8,7 @@ import ZaarTools from "@/components/zaar/ZaarTools";
 import ZaarIndustries from "@/components/zaar/ZaarIndustries";
 import ZaarAdvantages from "@/components/zaar/ZaarAdvantages";
 import { withSeo } from "@/lib/seo";
+import { DEMO_URL } from "@/config/demo";
 
 const path = "/field-reporting-app-development";
 
@@ -17,7 +18,16 @@ const DESCRIPTION =
 export const metadata = withSeo({
   title: "Field Reporting App Development Company",
   description:
-    "Custom field reporting app development to simplify daily reports, track on-site activities, monitor workforce productivity and connect field teams with office staff.",
+    "Custom field reporting apps that simplify daily reports, track on-site activity and team locations, and connect your field staff with the office in real time.",
+  keywords: [
+    "field reporting app development",
+    "field reporting software",
+    "field service app development",
+    "field force management app",
+    "workforce tracking app",
+    "daily reporting app",
+    "field sales reporting app",
+  ],
   alternates: {
     canonical: path,
   },
@@ -43,7 +53,7 @@ export default function FieldReportingAppPage() {
         descriptionClassName="lg:max-w-[min(36vw,620px)]"
         buttons={[
           { label: "Get a Free Quote", href: "/contact-us" },
-          { label: "Book a Free Consultation", href: "/contact-us", variant: "secondary" },
+          { label: "Book a Free Consultation", href: DEMO_URL, variant: "secondary" },
         ]}
         image={{
           src: "/product/Zaar/Hero.png",

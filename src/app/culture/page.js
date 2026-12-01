@@ -5,9 +5,16 @@ import { withSeo } from "@/lib/seo";
 const path = "/culture";
 
 export const metadata = withSeo({
-  title: "Life at Techzarinfo | Our Culture",
+  title: "Life at TechZar – Our Culture",
   description:
-    "A look inside Techzarinfo: our people, celebrations, events and everyday moments that shape our culture.",
+    "Take a look inside TechZar: our people, celebrations, events and the everyday moments that shape our work culture.",
+  keywords: [
+    "life at TechZar",
+    "TechZar culture",
+    "company culture",
+    "work culture at an IT company",
+    "team events and celebrations",
+  ],
   alternates: {
     canonical: path,
   },

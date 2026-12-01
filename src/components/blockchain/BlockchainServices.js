@@ -18,11 +18,40 @@ const services = [
   },
   {
     title: "Custom Blockchain Development Services",
-    text: "Our custom blockchain development services build secure, scalable networks and smart contracts tailored to your business processes and goals.",
+    text: (
+      <>
+        Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/key-features-and-benefits-of-custom-blockchain-development-solutions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          custom blockchain development services
+        </a>{" "}
+        build secure, scalable networks and smart contracts tailored to your business processes and goals.
+      </>
+    ),
   },
   {
     title: "Blockchain Platform Development",
     text: "We build and maintain private, public and hybrid blockchain platforms with the performance, security and governance your business needs.",
+  },
+
+  {
+    title: "Decentralized Application (dApp) Development",
+    text: (
+      <>
+        Revolutionize your digital presence with our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/dapp-development-cost-breakdown"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          dApp development services
+        </a>
+        . As a top blockchain development company, we design decentralized applications that offer unparalleled security, transparency, and user engagement.
+      </>
+    ),
   },
 ];
 

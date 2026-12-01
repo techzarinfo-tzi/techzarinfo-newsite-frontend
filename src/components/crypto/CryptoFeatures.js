@@ -60,8 +60,8 @@ export default function CryptoFeatures() {
           Majestic Features We Integrate in Our Crypto Exchange Software Development
         </h2>
         <p className="mx-auto mt-4 max-w-[680px] text-base leading-[1.4] text-[#002461] lg:mt-5 lg:text-[17px]">
-          Reputed crypto exchange development company offering customizable features tailored to
-          your business needs.
+          As a reputed crypto exchange development company, we offer customizable solutions tailored to your unique business needs.
+
         </p>
       </div>
 
@@ -77,9 +77,8 @@ export default function CryptoFeatures() {
               tabIndex={0}
               onMouseEnter={() => setActive(i)}
               onFocus={() => setActive(i)}
-              className={`relative overflow-hidden rounded-2xl border-2 bg-[#eaf4fe] px-5 pt-5 pb-7 text-[#002461] outline-none transition-[border-color,background-color,box-shadow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-[#1f63da] md:px-4 lg:px-6 ${
-                on ? "border-[#c3dbf6] bg-[#e4f1fe] shadow-[0_10px_30px_-18px_rgba(0,36,97,0.35)]" : "border-transparent"
-              }`}
+              className={`relative overflow-hidden rounded-2xl border-2 bg-[#eaf4fe] px-5 pt-5 pb-7 text-[#002461] outline-none transition-[border-color,background-color,box-shadow] duration-500 ease-out focus-visible:ring-2 focus-visible:ring-[#1f63da] md:px-4 lg:px-6 ${on ? "border-[#c3dbf6] bg-[#e4f1fe] shadow-[0_10px_30px_-18px_rgba(0,36,97,0.35)]" : "border-transparent"
+                }`}
             >
               {/* Cyan glow in the lower half, faded in on the highlighted card */}
               <div

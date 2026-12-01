@@ -66,6 +66,10 @@ export default function AiGuide() {
     // sx/sy: where the press started, so a tap (no real movement) can open the chat instead.
     const drag = { active: false, id: null, px: 0, py: 0, gx: 0, gy: 0, sx: 0, sy: 0 };
     let returning = false;
+    // Where the visitor dropped the guide (screen position) and the step it was dropped on. It
+    // stays there, out of the way, while that section is being read; once the next section becomes
+    // active the pin is released and the guide glides back into its usual flow.
+    let pinned = null;
     // Avoid mode (guideAvoidPaths): the hop between two steps plays over a short window around the
     // section boundary (bounds/wins) instead of between section mid-points, so the guide rests at a
     // step for most of each section. When scrolling stops, `snap` finishes an interrupted hop and
@@ -241,7 +245,7 @@ export default function AiGuide() {
     // `confirm`: a second look shortly after parking, for content that animated in meanwhile
     function place(confirm) {
       placeTimer = 0;
-      if (drag.active || stepIdx < 0) return;
+      if (drag.active || pinned || stepIdx < 0) return;
       if (returning || performance.now() - lastScroll < 140) return placeSoon(160);
       const k = stepIdx;
       snap = k; // finish an interrupted hop at the nearest step
@@ -363,6 +367,25 @@ export default function AiGuide() {
         r: reduced ? 0 : dir * swoop * 12,
         s: (reduced ? 1 : 1 + swoop * 0.18) * lerp(a.s, b.s, e),
       };
+      if (pinned && !drag.active) {
+        if (pinned.k === bi) {
+          // Hold the dropped spot while its section is active; the bubble opens towards the
+          // roomier side of the screen so it stays on screen wherever the guide was left
+          target.x = pinned.x;
+          target.y = pinned.y;
+          target.r = 0;
+          target.s = 1;
+          const leftHalf = pinned.x + size / 2 < vw / 2;
+          root.classList.toggle("is-left", leftHalf);
+          root.classList.toggle("is-right", !leftHalf);
+        } else {
+          // Next section: release the pin and ease back into the usual flow (goTo below restores
+          // the step's own side and mood)
+          pinned = null;
+          returning = true;
+          placeSoon(300);
+        }
+      }
       if (drag.active) {
         target.x = clamp(drag.px - drag.gx - size / 2, 0, vw - size);
         target.y = clamp(drag.py - drag.gy - size / 2, 0, vh - size);
@@ -395,6 +418,7 @@ export default function AiGuide() {
       // Avoid mode: only at a spot found with room for the bubble, once the guide has arrived there
       const free =
         !avoid ||
+        pinned?.k === bi ||
         (spot?.k === bi && spot.bubble && posNear === bi && Math.abs(target.x - cur.x) < 4 && Math.abs(target.y - cur.y) < 4);
       setShow(settled && !drag.active && !returning && shownIdx === bi && roomy && free);
 
@@ -415,6 +439,11 @@ export default function AiGuide() {
     }
     const onResize = () => {
       measure();
+      // Keep a dropped guide on screen when the window shrinks
+      if (pinned) {
+        pinned.x = clamp(pinned.x, 0, Math.max(0, vw - size));
+        pinned.y = clamp(pinned.y, 0, Math.max(0, vh - size));
+      }
       schedule();
       placeSoon(160);
     };
@@ -463,13 +492,24 @@ export default function AiGuide() {
     const onUp = (ev) => {
       if (!drag.active || ev.pointerId !== drag.id) return;
       drag.active = false;
-      returning = true;
       root.classList.remove("is-dragging");
-      if (ev.type === "pointerup" && Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 6) {
-        window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT));
+      const tap = Math.hypot(ev.clientX - drag.sx, ev.clientY - drag.sy) < 6;
+      if (tap) {
+        // A tap opens the chat and leaves the guide where its flow wants it
+        returning = !pinned;
+        if (ev.type === "pointerup") window.dispatchEvent(new CustomEvent(OPEN_CHAT_EVENT));
+        schedule();
+        if (!pinned) placeSoon(300);
+        return;
       }
+      // A real drag: stay where dropped (same clamp as while dragging) for the current section
+      returning = false;
+      pinned = {
+        k: stepIdx,
+        x: clamp(drag.px - drag.gx - size / 2, 0, vw - size),
+        y: clamp(drag.py - drag.gy - size / 2, 0, vh - size),
+      };
       schedule();
-      placeSoon(300);
     };
     bot.addEventListener("pointerdown", onDown);
     bot.addEventListener("pointermove", onMove);

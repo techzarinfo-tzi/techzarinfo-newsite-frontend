@@ -48,33 +48,33 @@ const EASE = 9;
 const SERVICES = [
   {
     icon: Waypoints,
-    title: "Custom AI Development",
-    text: "Custom AI Development delivers ready-to-deploy, white-label intelligent solutions that help your businesses to brand, scale, and resell as their own platforms in the market. Our systems are crafted with configurable AI models, modular architectures, and multi-tenant support to suit SaaS providers, enterprises, and startups alike. This type of method shortens development time",
+    title: "Predictive Analytics & Forecasting Systems",
+    text: "You can predict today, get prepared for tomorrow. We build AI-powered solutions that analyze data, predict trends, identify risks, and help businesses make smarter decisions.",
   },
   {
     icon: Package,
-    title: "AI Product Development",
-    text: "We can develop intelligent mobile and web apps using sophisticated machine learning algorithms that learn from user behavior in real-time. Our platforms will enable users to have a personalized experience based on recommendations, dynamic content, and predictive analytics. Our AI-enabled platforms will enhance engagement, retention, and productivity worldwide.",
+    title: "Computer Vision Applications",
+    text: "From visuals to valuable insights. Our AI vision solutions that help your businesses to spot defects, recognize objects, and detect threats from real time images & videos.",
   },
   {
     icon: SquareCode,
-    title: "AI Integration Services",
-    text: "Our AI Integration services can integrate intelligent algorithms with your current enterprise systems like CRMs, ERPs, SaaS applications, and data pipelines to improve automation and decision-making. Our solution implementation allows real-time insights, predictive analytics, and intelligent workflows while ensuring secure and scalable implementation with effortless performance.",
+    title: "Natural Language Processing(NLP) Systems",
+    text: "Understand every word, reveal every meaning. Our NLP solutions process text and speech, translate languages, analyze customer messages, and extract key information from documents.",
   },
   {
     icon: SquareUser,
     title: "AI Agents & Virtual Assistants",
-    text: "Our AI Agents & Virtual Assistants will help your businesses to automate conversations, routine tasks, scheduling, and internal support across departments. Our platform understands user requests, provides instant responses, and connects with enterprise systems to complete actions. Our advanced agents can learn from interactions to improve accuracy over time.",
+    text: "We build smart AI agents and virtual assistants that understand your requests, take action, handle complex tasks, and deliver 24/7 support across your business operations.",
   },
   {
     icon: MessageSquareMore,
     title: "AI Chatbot Development",
-    text: "AI chatbot development will support your businesses as conversational systems that handle your customer inquiries, lead generation, appointment booking, and support requests around the clock. Our chatbots can easily understand natural language and respond with accurate, contextual answers across websites, mobile apps, and messaging platforms to your clients.",
+    text: "Our AI chatbot development services help you to turn questions into conversions with instant, intelligent responses, lead capture, and 24x7 customer engagement across digital channels.",
   },
   {
     icon: NotebookPen,
     title: "Generative AI Solutions",
-    text: "We are a leading generative AI development company in this business. Our experienced AI developers can develop platforms for text, image, video, research, documentation, and code that will allow your businesses to automate content creation, speed up development cycles, and improve the creative work process.",
+    text: "We build generative AI solutions that create text, images, videos, research, and code to save time and spark new ideas. ",
   },
   {
     icon: ChartColumnIncreasing,
@@ -92,9 +92,6 @@ const SERVICES = [
     text: "Our AI software developers can create language-driven solutions such as sentiment analysis, speech recognition, translation, and document intelligence that helps your businesses to understand and work with text and voice data more easily. Our systems can read your business customer messages, convert speech into text, translate conversations across languages, and extract key details from documents.",
   },
 ];
-// Desktop: group (gd), side and a stagger offset (od, svh) within the group.
-// Phones: group (gm) of two stacked cards, the second offset by om (svh).
-// Six card slots: each shows the service at the same position in SERVICES.
 const CARDS = [
   { side: "L", gd: 0, od: 0, gm: 0, om: 0 },
   { side: "R", gd: 0, od: 14, gm: 0, om: 36 },
@@ -103,7 +100,6 @@ const CARDS = [
   { side: "R", gd: 2, od: 14, gm: 2, om: 0 },
   { side: "C", gd: 3, od: 0, gm: 2, om: 36 },
 ];
-// The services that have a card slot (sizes every card to the tallest of these)
 const SHOWN = SERVICES.slice(0, CARDS.length);
 
 const SIDE = {

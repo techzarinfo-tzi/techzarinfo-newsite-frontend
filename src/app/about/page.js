@@ -8,9 +8,17 @@ import { withSeo } from "@/lib/seo";
 const path = "/about";
 
 export const metadata = withSeo({
-  title: "About Us",
+  title: "About Us – Our Team, Mission & Vision",
   description:
-    "We are a team of curious, committed minds building future-ready digital solutions that solve complex business challenges and turn technology into meaningful business progress.",
+    "Meet TechZar, a Chennai-based team building future-ready software, AI and app solutions that solve complex business challenges and drive real growth.",
+  keywords: [
+    "about TechZar",
+    "Techzarinfo",
+    "software company in Chennai",
+    "IT services company in India",
+    "technology partner for businesses",
+    "custom software development team",
+  ],
   alternates: {
     canonical: path,
   },

@@ -9,9 +9,19 @@ import { withSeo } from "@/lib/seo";
 const path = "/careers";
 
 export const metadata = withSeo({
-  title: "Careers",
+  title: "Careers – Software & IT Jobs in Chennai",
   description:
-    "Build your career with TechZar. Explore opportunities to work on AI, web, mobile, e-commerce and blockchain projects with a team that helps you grow.",
+    "Build your career at TechZar. Explore software development roles and work on AI, web, mobile and blockchain projects with a team that helps you grow.",
+  keywords: [
+    "IT jobs in Chennai",
+    "software developer jobs in Chennai",
+    "careers at TechZar",
+    "tech jobs in India",
+    "web developer jobs",
+    "mobile app developer jobs",
+    "AI developer jobs",
+    "blockchain developer jobs",
+  ],
   alternates: {
     canonical: path,
   },

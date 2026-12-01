@@ -13,9 +13,15 @@ import { withSeo } from "@/lib/seo";
 const path = "/cmms-application";
 
 export const metadata = withSeo({
-  title: "CMMS Application for Smarter Maintenance",
+  title: "CMMS Development Company | CMMS Software Solutions",
   description:
-    "A Computerized Maintenance Management System (CMMS) to schedule preventive maintenance, manage work orders and track asset performance with less downtime.",
+    "Simplify maintenance operations with Techzarinfo's CMMS software solutions. Manage equipment, schedule inspections, track maintenance tasks, and improve asset performance.",
+  keywords: [
+    "cmms software development company",
+    "Custom CMMS Software Development",
+    "cmms software solutions",
+   
+  ],
   alternates: {
     canonical: path,
   },

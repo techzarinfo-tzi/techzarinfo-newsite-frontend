@@ -14,9 +14,19 @@ import { withSeo } from "@/lib/seo";
 const path = "/artificial-intelligence";
 
 export const metadata = withSeo({
-  title: "Artificial Intelligence Development Services",
+  title: " AI Development Company | AI Solutions",
   description:
-    "Techzarinfo builds artificial intelligence solutions, from intelligent applications and AI agents to automation, that help businesses work smarter.",
+    "Techzarinfo is an AI development company offering custom AI solutions, machine learning, generative AI, AI agent development, and intelligent business automation.",
+  keywords: [
+    "ai development company",
+    "ai software development",
+    "ai software development companies",
+    " ai development services",
+    "top ai development companies",
+    "artificial intelligence software development",
+    "ai app development company",
+    "ai software development services",
+  ],
   alternates: {
     canonical: path,
   },

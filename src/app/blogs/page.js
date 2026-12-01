@@ -7,9 +7,18 @@ import { withSeo } from "@/lib/seo";
 const path = "/blogs";
 
 export const metadata = withSeo({
-  title: "Blogs",
+  title: "Blog – AI, App & Blockchain Development Insights",
   description:
-    "Insights, guides and updates from TechZar on AI, web, mobile app, e-commerce and blockchain development.",
+    "Practical guides and insights from TechZar on AI, web and mobile app development, e-commerce, blockchain, crypto exchanges and digital marketing.",
+  keywords: [
+    "technology blog",
+    "AI development insights",
+    "app development guides",
+    "blockchain development blog",
+    "crypto exchange development articles",
+    "e-commerce development tips",
+    "software development trends",
+  ],
   alternates: {
     canonical: path,
   },

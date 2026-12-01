@@ -25,9 +25,6 @@ export default function CrmBenefits() {
       guide="crmBenefits"
     >
       {/* The design's line break on desktop; smaller screens wrap naturally */}
-      Our CRM development services are not restricted to one particular region or{" "}
-      <br className="hidden lg:block" />
-      industries. Our services are open to all types of business models.
-    </ErpBenefits>
+      You will get strong business efficiency and growth with our CRM solutions. Explore the key benefits that give your business a competitive edge.  </ErpBenefits>
   );
 }

@@ -383,46 +383,46 @@ export default function AiHero() {
         className="absolute inset-0 origin-[50%_70%] motion-reduce:transform-none!"
         style={{ transform: "translate3d(0, calc(var(--ai-p, 0) * -5%), 0) scale(calc(1 - var(--ai-p, 0) * 0.08))" }}
       >
-      {/* The still photo: paints first, and stays wherever the WebGL scene doesn't run. Centred on
+        {/* The still photo: paints first, and stays wherever the WebGL scene doesn't run. Centred on
           the bottom edge, sized like the scene (FIT, OVERSCAN), its top faded into the background. */}
-      <Image
-        src={STILL}
-        alt="A lone figure stands in a dark hall beneath a vast glowing ring of screens"
-        width={FRAME.w}
-        height={FRAME.h}
-        priority
-        sizes="(max-aspect-ratio: 1/1) 200vh, 120vw"
-        // Served as the JPG itself (no WebP/AVIF conversion), already optimised at full quality
-        unoptimized
-        className="absolute bottom-0 left-1/2 h-auto max-w-none"
-        style={{
-          // Centred, and moved down DROP photo px (a share of its own height) as in the shader
-          transform: `translate(-50%, ${(DROP / FRAME.h) * 100}%)`,
-          width: `calc(max(${FIT.width * 100}cqw, ${((FIT.height * FRAME.w) / FRAME.h) * 100}cqh) * ${OVERSCAN})`,
-          maskImage: `linear-gradient(to bottom, transparent 0%, #000 ${(TOP_FADE / FRAME.h) * 100}%)`,
-          WebkitMaskImage: `linear-gradient(to bottom, transparent 0%, #000 ${(TOP_FADE / FRAME.h) * 100}%)`,
-        }}
-      />
+        <Image
+          src={STILL}
+          alt="A lone figure stands in a dark hall beneath a vast glowing ring of screens"
+          width={FRAME.w}
+          height={FRAME.h}
+          priority
+          sizes="(max-aspect-ratio: 1/1) 200vh, 120vw"
+          // Served as the JPG itself (no WebP/AVIF conversion), already optimised at full quality
+          unoptimized
+          className="absolute bottom-0 left-1/2 h-auto max-w-none"
+          style={{
+            // Centred, and moved down DROP photo px (a share of its own height) as in the shader
+            transform: `translate(-50%, ${(DROP / FRAME.h) * 100}%)`,
+            width: `calc(max(${FIT.width * 100}cqw, ${((FIT.height * FRAME.w) / FRAME.h) * 100}cqh) * ${OVERSCAN})`,
+            maskImage: `linear-gradient(to bottom, transparent 0%, #000 ${(TOP_FADE / FRAME.h) * 100}%)`,
+            WebkitMaskImage: `linear-gradient(to bottom, transparent 0%, #000 ${(TOP_FADE / FRAME.h) * 100}%)`,
+          }}
+        />
 
-      {/* The live scene, fading in over the still once its first frame is drawn */}
-      <canvas
-        ref={canvasRef}
-        aria-hidden="true"
-        className={`absolute inset-0 h-full w-full transition-opacity duration-700 ease-out ${live ? "opacity-100" : "opacity-0"}`}
-      />
+        {/* The live scene, fading in over the still once its first frame is drawn */}
+        <canvas
+          ref={canvasRef}
+          aria-hidden="true"
+          className={`absolute inset-0 h-full w-full transition-opacity duration-700 ease-out ${live ? "opacity-100" : "opacity-0"}`}
+        />
 
-      {/* Bottom fade into the hero's dark background: an eased curve (barely there at first, then
+        {/* Bottom fade into the hero's dark background: an eased curve (barely there at first, then
           gathering), which reads as a natural fall-off where a linear fade would show a band over
           the dark photo. Over the scene (still and canvas alike), under the text; ~10% of the
           hero, so it stays clear of the figure's feet at every screen size. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(4.5rem,10cqh,7.5rem)]"
-        style={{
-          background:
-            "linear-gradient(to bottom, rgba(2,5,13,0) 0%, rgba(2,5,13,0.013) 12%, rgba(2,5,13,0.049) 24%, rgba(2,5,13,0.104) 35%, rgba(2,5,13,0.175) 46%, rgba(2,5,13,0.259) 56%, rgba(2,5,13,0.352) 65%, rgba(2,5,13,0.45) 73%, rgba(2,5,13,0.55) 80%, rgba(2,5,13,0.65) 86%, rgba(2,5,13,0.754) 91%, rgba(2,5,13,0.86) 95.5%, #02050d 100%)",
-        }}
-      />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[clamp(4.5rem,10cqh,7.5rem)]"
+          style={{
+            background:
+              "linear-gradient(to bottom, rgba(2,5,13,0) 0%, rgba(2,5,13,0.013) 12%, rgba(2,5,13,0.049) 24%, rgba(2,5,13,0.104) 35%, rgba(2,5,13,0.175) 46%, rgba(2,5,13,0.259) 56%, rgba(2,5,13,0.352) 65%, rgba(2,5,13,0.45) 73%, rgba(2,5,13,0.55) 80%, rgba(2,5,13,0.65) 86%, rgba(2,5,13,0.754) 91%, rgba(2,5,13,0.86) 95.5%, #02050d 100%)",
+          }}
+        />
       </div>
 
       {/* Darkens the whole scene as the next section takes over, so the hand-over is one dark field */}
@@ -448,8 +448,7 @@ export default function AiHero() {
           AI Development Company
         </h1>
         <p className="mx-auto mt-3 max-w-[30rem] text-[15px] leading-snug text-white/85 [text-shadow:0_1px_16px_rgba(2,5,13,0.7)] sm:text-[17px] lg:max-w-[34rem] lg:text-[clamp(17px,1.4vw,21px)]">
-          As a leading AI development company, Techzarinfo delivers AI development services
-        </p>
+          Give your business an intelligent touch with Techzarinfo, an AI development company turning inefficiencies into excellence.        </p>
         <div className="mt-7 flex flex-wrap items-center justify-center gap-4 lg:mt-8 lg:gap-[27px]">
           <ContactLink className="inline-flex h-11 items-center rounded-[3px] bg-white px-[15px] text-[15px] font-medium text-[#002461] transition-colors hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:text-base">
             Start a Project

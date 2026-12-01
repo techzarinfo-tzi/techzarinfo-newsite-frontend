@@ -9,6 +9,7 @@ import { TailorMadeSection } from "@/components/lms/LmsTailorMade";
 import HireProcess from "@/components/hire/HireProcess";
 import HireCommitments from "@/components/hire/HireCommitments";
 import { withSeo } from "@/lib/seo";
+import { DEMO_URL } from "@/config/demo";
 
 // Capability / Agility / Infrastructure, then Experience / Quality Testing / End-to-End Services:
 // the LMS "Tailor-Made" section (TailorMadeSection, as reused by the CRM, CMMS and SMS pages), with
@@ -64,11 +65,6 @@ const STRENGTH_SLOTS = [
   },
 ];
 
-// "Onboard Our Experts by Skills": the ERP page's technology arch (ErpTechnologies), reused as is
-// with this page's tiles and copy. Tile centres are the design's, in % of the arch box (the
-// design's full width and the band from the top tile to the bottom tiles, as on the ERP page);
-// order: entrance order from the top outwards; depth: pointer drift. The three Kubernetes tiles
-// use separate copies of the logo, as the component keys tiles by image path.
 const BLOCKCHAIN = "/service/blockchain/blockchain-tools/";
 const TECH = "/service/crypto/technologies/";
 const SKILLS = [
@@ -87,9 +83,21 @@ const SKILLS = [
 const path = "/hire-a-developer";
 
 export const metadata = withSeo({
-  title: "Hire Dedicated Software Developers",
+  title: "Hire Our Developer For Your Project",
   description:
-    "Hire a developer to build secure, scalable web, mobile, and enterprise software customized to your business needs, with full-stack developers, cloud engineers, and Claude AI developers.",
+    "Hire skilled developers from Techzarinfo for your project. Get experienced web, mobile app, and software developers on a flexible basis to build solutions that match your business needs.",
+  keywords: [
+    "Hire a developer",
+    "Contract Staffing",
+    "Claude AI developers",
+    "Claude AI Prompt engineers",
+    "staff augmentation services",
+    "Hire a full stack developer",
+    "Hire a front-end developer",
+    "Hire a backend developer",
+    " Hire AI developer",
+
+  ],
   alternates: {
     canonical: path,
   },
@@ -111,7 +119,7 @@ export default function HireADeveloperPage() {
         descriptionClassName="lg:max-w-[680px]"
         buttons={[
           { label: "Get a Free Quote", href: "/contact-us" },
-          { label: "Book a Free Consultation", href: "/contact-us", variant: "secondary" },
+          { label: "Book a Free Consultation", href: DEMO_URL, variant: "secondary" },
         ]}
         image={{
           src: "/hire-a-developer/hero/hire-a-dev-hero.webp",
@@ -147,7 +155,7 @@ export default function HireADeveloperPage() {
       {/* Heading and intro as in the design screenshot, until this page's own copy is supplied */}
       <TailorMadeSection
         guide="hireStrengths"
-        title="Corporate Training App Development"
+        title="What Makes Us Different?"
         text="Discover the potential of a tailored Learning Management System designed to meet your organization's unique training needs"
         slots={STRENGTH_SLOTS}
       />
@@ -155,4 +163,4 @@ export default function HireADeveloperPage() {
       <HireCommitments />
     </RevealEach>
   );  
-}
+} 

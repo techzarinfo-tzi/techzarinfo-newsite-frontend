@@ -10,11 +10,9 @@ export default function CryptoWhatIs() {
           What is Cryptocurrency Exchange Development?
         </h2>
         <p className="max-w-[830px] text-base leading-[1.45] text-[#002461] lg:max-w-none lg:text-[19px] lg:tracking-[-0.01em]">
-          Cryptocurrency exchange development involves planning, constructing, and launching a
-          digital platform that allows users to interact with cryptocurrencies in a variety of ways
-          buying, selling, trading, and managing them online and securely. Essentially, these
-          exchanges help the traders to trade their Bitcoin, Ethereum, and other types of
-          cryptocurrencies virtually.
+          Techzarinfo delivers cryptocurrency exchange software development solutions built around your trading model, target market, and business goals. We can launch with customizable trading modules, secure wallets, liquidity integration, admin controls, and advanced security features. From initial architecture to deployment, we help you create a scalable crypto exchange platform ready for future growth.
+
+
         </p>
       </div>
     </section>

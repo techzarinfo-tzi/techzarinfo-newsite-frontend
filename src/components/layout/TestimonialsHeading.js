@@ -7,12 +7,9 @@ import { usePathname } from "next/navigation";
 // keeps the default.
 const DEFAULT = { title: "What our clients says about us" };
 
-const PER_PAGE = {
-  "/mobile-app-development-company": {
-    title: "Satisfaction delivered by our services",
-    text: "Discover our software development company's commitment to excellence. We provide a range of exceptional services tailored to meet your specific needs, delivering innovative solutions that empower your business",
-  },
-};
+// (The mobile app page's "Satisfaction delivered by our services" heading now sits above its app
+// carousel, in MobileDelivered.js, so its testimonials use the default heading.)
+const PER_PAGE = {};
 
 export default function TestimonialsHeading() {
   const { title, text } = PER_PAGE[usePathname()] ?? DEFAULT;

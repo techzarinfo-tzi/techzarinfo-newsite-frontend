@@ -202,8 +202,7 @@ export default function AiOneStop() {
               Our One-Stop AI Development Services
             </h2>
             <p className="mx-auto mt-3 max-w-[30rem] text-[15px] leading-snug text-white/85 [text-shadow:0_1px_16px_rgba(2,5,13,0.85)] sm:text-[16px] lg:text-[clamp(16px,1.2vw,19px)]">
-              We are one of the top AI development companies in the industry, delivering intelligent solutions
-            </p>
+              Make your next big move with our AI development services that put innovation into action.            </p>
           </div>
         </div>
 

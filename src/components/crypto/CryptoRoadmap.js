@@ -16,7 +16,7 @@ export default function CryptoRoadmap() {
   return (
     <RoadmapSection
       guide="cryptoRoadmap"
-      title="Powerful AI Integrations for Your Crypto Exchange Software Development"
+      title="Our Crypto Exchange Development Process"
       titleWidth="max-w-[820px]"
       content={steps}
     />

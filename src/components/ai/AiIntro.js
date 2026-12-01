@@ -1,8 +1,3 @@
-// "AI Software Development" intro on the Artificial Intelligence page. Rendered inside AiHeroStage,
-// which scrolls it up over the pinned hero: a tall gradient (transparent -> the hero's dark) lets it
-// emerge out of the hero's darkness, the heading rises in (--ai-h) and the paragraph's words light
-// up one by one as it scrolls (--r, --i, --n). Without the stage's script every variable falls back
-// to its finished state, so the section always reads in full.
 
 const BG = "#02050d";
 

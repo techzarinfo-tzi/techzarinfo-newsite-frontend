@@ -10,8 +10,8 @@ const ASSETS = "/service/digital-marketing/grow-line";
 const features = [
   {
     title: "Search Engine Optimization (SEO)",
-    text: "As a digital marketing agency in Chennai, we help businesses improve search visibility, rank for high-intent keywords and build long-term organic lead flow through SEO strategies designed for growth.",
-    points: ["Rank for high-intent keywords", "Improve local search visibility", "Build long-term organic lead flow"],
+    text: "As a SEO company in India we help businesses improve search visibility, rank for high-intent keywords and build long-term organic lead flow through  SEO services.",
+    points: ["Rank #1 on Google", "Generate Quality Leads", "Increase Conversions"],
     image: {
       src: `${ASSETS}/seo.png`,
       width: 628,
@@ -23,7 +23,7 @@ const features = [
   },
   {
     title: "Google Ads",
-    text: "Our digital marketing services in Chennai include search-focused Google Ads campaigns built to generate qualified enquiries, reduce wasted spend and improve return on ad spend.",
+    text: "As a leading PPC service provider in India include search-focused Google Ads campaigns built to generate qualified enquiries, reduce wasted spend and improve return on ad spend.",
     points: [
       "Lead-focused Google Ads campaigns",
       "Better targeting, messaging and landing page alignment",
@@ -39,8 +39,8 @@ const features = [
     outlined: true,
   },
   {
-    title: "Meta Ads",
-    text: "We run Facebook and Instagram campaigns that help businesses stay visible, retarget the right audience and generate enquiries through performance-focused Meta Ads.",
+    title: "Social Media Marketing",
+    text: "As a top social media marketing agency in India, we run Facebook, Instagram, and YouTube Ads to reach targeted audiences, generate qualified leads, and increase conversions.",
     points: ["Reach, retargeting and lead generation", "Sharper audience targeting", "Creative + performance optimization"],
     image: {
       src: `${ASSETS}/mneta-ads.png`,
@@ -52,7 +52,7 @@ const features = [
     reverse: true,
   },
   {
-    title: "Social Media Marketing",
+    title: "Social Media Optimization   ",
     text: "We help businesses build a stronger online presence with social media strategies focused on visibility, brand trust and consistent digital growth.",
     points: ["Content strategy for business growth", "Consistent brand visibility", "Creative support for engagement"],
     image: {
@@ -70,7 +70,7 @@ export default function MarketingGrowOnline() {
   return (
     <FeatureStackSection
       guide="marketingGrowOnline"
-      title="Everything You Need to Grow Online"
+      title="Our Digital Marketing Services in India"
       text="From SEO and Google Ads to social media marketing, our digital marketing services in Chennai are designed to help businesses attract the right audience, generate enquiries and grow with clarity."
       features={features}
     />

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CircleCheck } from "lucide-react";
 import HeroButton, { HeroButtonGroup } from "@/components/common/HeroButton";
+import { DEMO_URL } from "@/config/demo";
 
 const HIGHLIGHTS = [
   "White-Label Neobank Solutions",
@@ -46,7 +47,7 @@ export default function BankingHero() {
 
           <HeroButtonGroup className="erp-hero-line" style={{ "--d": "0.24s" }}>
             <HeroButton label="Contact Us" href="/contact-us" />
-            <HeroButton label="Book a Demo" href="/demo" variant="secondary" />
+            <HeroButton label="Book a Demo" href={DEMO_URL} variant="secondary" />
           </HeroButtonGroup>
 
 

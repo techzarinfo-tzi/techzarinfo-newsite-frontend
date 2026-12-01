@@ -412,6 +412,10 @@ body {
 .svc-static [data-seq="card"]:last-child {
   margin-bottom: 0;
 }
+/* The shared caption slot only makes sense for the animated stack; static cards carry their own title */
+.svc-static [data-seq="captions"] {
+  display: none;
+}
 
 /* Solutions "pin board": on hover/touch the card *photo* gently sways side to side and floats,
    purely via transform on the photo itself — never on `.card-hover-zone` (the wrapper that

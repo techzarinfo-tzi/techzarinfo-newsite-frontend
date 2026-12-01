@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import DemoLink from "@/components/common/DemoLink";
 import AiSequence from "./AiSequence";
 
 // Asset paths supplied by design.
@@ -98,13 +98,12 @@ export default function AiSolutions() {
             <p data-seq="cta" className="text-[24px] leading-[1.2] text-[#002148] sm:text-[28px] lg:absolute lg:inset-x-0 lg:top-[83.6%] lg:text-[clamp(14px,2.36cqw,34px)]">
               Have an AI Vision? Let&rsquo;s Build It
             </p>
-            <Link
+            <DemoLink
               data-seq="cta"
-              href="/demo"
               className="mt-4 inline-flex items-center justify-center rounded-[3px] bg-[#002148] px-6 py-3 text-[14px] font-medium text-white transition-colors hover:bg-[#003070] sm:text-[16px] lg:absolute lg:left-1/2 lg:top-[92.1%] lg:mt-0 lg:h-[3.05cqw] lg:w-[12.5cqw] lg:-translate-x-1/2 lg:p-0 lg:whitespace-nowrap lg:text-[clamp(8px,1.11cqw,16px)]"
             >
               Book a Free Demo
-            </Link>
+            </DemoLink>
           </div>
         </div>
       </div>

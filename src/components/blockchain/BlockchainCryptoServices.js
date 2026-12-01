@@ -5,19 +5,67 @@ import { useState } from "react";
 const items = [
   {
     title: ["Crypto Exchange", "Development Solutions"],
-    text: "A blockchain development solution is a technology-driven approach that helps businesses build secure, transparent, and decentralized applications using blockchain networks. It can be customized to meet different business goals, from improving transaction security to creating decentralized ecosystems and reduce dependency on centralized systems",
+    text: (
+      <>
+        In crypto, trust is the real currency - and your exchange should be built around it. Our{" "}
+        <a
+          href="https://www.techzarinfo.com/cryptocurrency-exchange-development-company"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          crypto exchange development solutions
+        </a>{" "}
+        combine secure trading, liquidity, wallets, and seamless user experiences into one powerful platform.
+      </>
+    ),
   },
   {
     title: ["Crypto Wallet", "Development"],
-    text: "We build secure, easy-to-use crypto wallets for web and mobile, with multi-currency support, strong key management and smooth integration with exchanges and dApps.",
+    text: (
+      <>
+        Every crypto ecosystem begins with one powerful idea - giving people greater control over their digital assets. We transform that idea into user friendly multi-chain{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/top-10-crypto-wallet-development-companies-in-india"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          crypto wallet development
+        </a>{" "}
+        for seamless transactions.
+      </>
+    ),
   },
   {
     title: ["Crypto Payment Gateway", "Development Services"],
-    text: "Accept cryptocurrency payments with a gateway built for your business, with fast settlement, real-time conversion and simple integration with your existing checkout.",
+    text: (
+      <>
+        Crypto shouldn’t just sit in a wallet - it should move your business forward. Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/top-5-crypto-payment-gateway-development-companies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          crypto payment gateway development services
+        </a>{" "}
+        help businesses accept, process, and manage multiple cryptocurrencies through seamless, secure payments.
+      </>
+    ),
   },
   {
     title: ["RWA Tokenization", "Platform Development"],
-    text: "Turn real-world assets into secure, tradable digital tokens with a compliant tokenization platform that handles issuance, ownership records and transfers.",
+    text: (
+      <>
+        What if your real-world assets could become digital opportunities? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/rwa-tokenization-platform-development"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          RWA tokenization platform development
+        </a>{" "}
+        transforms real-world assets such as real estate, commodities, and investments into secure, transparent digital representations.
+      </>
+    ),
   },
 ];
 
@@ -57,7 +105,7 @@ export default function BlockchainCryptoServices() {
       <p className="mx-auto mt-2 max-w-[620px] text-center text-[15px] leading-[1.45] text-[#002461] sm:text-lg lg:mt-1 lg:text-[19px]">
         Your vision can go beyond a single blockchain product - we help you
         build a complete crypto ecosystem where assets, users, and transactions
-        work together. 
+        work together.
       </p>
       <ul className="mx-auto mt-8 flex max-w-[1154px] flex-col gap-4 sm:mt-10 lg:mt-12 lg:gap-[21px]">
         {items.map(({ title, text }, i) => {
@@ -70,11 +118,10 @@ export default function BlockchainCryptoServices() {
                 onClick={() => setOpen(isOpen ? -1 : i)}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                className={`relative grid w-full text-left text-white ${
-                  isOpen
-                    ? "min-h-[200px] gap-4 bg-[#35b6f3] px-6 pt-7 pb-16 lg:min-h-[271px] lg:grid-cols-[minmax(0,1fr)_minmax(0,49%)] lg:gap-6 lg:pt-[30px] lg:pr-[58px] lg:pb-[70px] lg:pl-[58px]"
-                    : "min-h-[110px] content-center bg-linear-to-b from-[#41baf4] to-[#b3e5fd] py-6 pr-16 pl-6 lg:min-h-[132px] lg:py-[22px] lg:pr-[120px] lg:pl-[58px]"
-                }`}
+                className={`relative grid w-full text-left text-white ${isOpen
+                  ? "min-h-[200px] gap-4 bg-[#35b6f3] px-6 pt-7 pb-16 lg:min-h-[271px] lg:grid-cols-[minmax(0,1fr)_minmax(0,49%)] lg:gap-6 lg:pt-[30px] lg:pr-[58px] lg:pb-[70px] lg:pl-[58px]"
+                  : "min-h-[110px] content-center bg-linear-to-b from-[#41baf4] to-[#b3e5fd] py-6 pr-16 pl-6 lg:min-h-[132px] lg:py-[22px] lg:pr-[120px] lg:pl-[58px]"
+                  }`}
               >
                 <span className="text-[22px] font-medium leading-[1.3] sm:text-[26px] lg:text-[33px]">
                   {title.map((line) => (

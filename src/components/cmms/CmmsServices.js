@@ -36,8 +36,8 @@ const slots = [
       {
         icon: "analytics",
         tile: true,
-        title: "Data Analytics and Reporting",
-        text: "Incorporating robust data analytics and reporting capabilities within the CMMS, enabling data-driven insights to optimize maintenance decisions and strategies.",
+        title: "Maintenance Scheduling",
+        text: "Our maintenance scheduling software ensures you never miss a maintenance task with organized schedules that keep operations running smoothly. ",
       },
     ],
   },
@@ -47,8 +47,8 @@ const slots = [
     cards: [
       {
         logo: `${LOGOS}/preventive-maintenance.svg`,
-        title: "Preventive Maintenance",
-        text: "Implementing preventive maintenance schedules and strategies within the CMMS to reduce downtime and enhance equipment longevity",
+        title: "Predictive Maintenance",
+        text: "With our predictive maintenance solutions, you can spot early signs of equipment failure and fix issues before they disrupt your operations.",
       },
       {
         icon: "mobile",

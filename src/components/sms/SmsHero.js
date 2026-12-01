@@ -1,4 +1,5 @@
 import ProductHero from "@/components/common/ProductHero";
+import { DEMO_URL } from "@/config/demo";
 
 // The SMS page hero, on the shared product hero (common/ProductHero.js). Per the SMS design
 // (1440px): the copy starts ~16vw down, the artwork ~8vw down at 46.2vw wide (its own white margin
@@ -11,7 +12,7 @@ export default function SmsHero() {
       description="Simplify school operations, automate daily tasks, and keep your entire school connected with one smart platform."
       buttons={[
         { label: "Get a Free Quote", href: "/contact-us" },
-        { label: "Book a Free Consultation", href: "/contact-us", variant: "secondary" },
+        { label: "Book a Free Consultation", href: DEMO_URL, variant: "secondary" },
       ]}
       image={{
         src: "/product/SMS/hero/SMS-hero.webp",

@@ -172,6 +172,11 @@ export const guideSteps = {
     mood: "hop",
     text: "IoT, healthcare, lifestyle and more: hover a card to take a closer look.",
   },
+  mobileDelivered: {
+    side: "left",
+    mood: "point",
+    text: "Real apps we've shipped, from retail to sports. Hover the phones to pause on one.",
+  },
   // Hire a Developer page
   hireHero: {
     side: "left",
@@ -456,6 +461,11 @@ export const guideSteps = {
     mood: "boost",
     text: "Buckle up! Scroll faster and watch nine LMS features race by.",
   },
+  lmsIndustries: {
+    side: "left",
+    mood: "wave",
+    text: "IT, online training, finance and manufacturing. Flip a card to see how the LMS fits each one.",
+  },
   lmsWhyChoose: {
     side: "left",
     mood: "point",
@@ -510,6 +520,11 @@ export const guideSteps = {
     side: "left",
     mood: "point",
     text: "Better relationships, smoother workflows, higher ROI, six reasons a custom CRM pays off.",
+  },
+  crmDecode: {
+    side: "right",
+    mood: "point",
+    text: "Why do deals slip away? Loss insights show you the pattern before it happens again.",
   },
  cmmsHero: {
     side: "left",

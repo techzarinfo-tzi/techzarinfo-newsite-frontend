@@ -112,10 +112,7 @@ export default function CrmFeatures() {
       <h2 className="mx-auto max-w-[14em] text-center text-[28px] font-semibold leading-[1.2] text-balance text-[#002461] sm:text-[34px] md:max-w-[19em] lg:text-[42px]">
         Powerful Features of Our Custom CRM Software Development Solutions
       </h2>
-      <p className="mx-auto mt-3 max-w-[590px] text-center text-[15px] leading-snug text-[#002461] sm:text-base lg:mt-2 lg:text-xl lg:leading-[1.25]">
-        Techzarinfo is the top-rated CRM software development company that brings its own TZI CRM
-        product
-      </p>
+     
 
       <div className="mx-auto mt-12 flex max-w-[1180px] flex-col items-center gap-10 lg:mt-[92px] lg:flex-row lg:justify-between lg:gap-0">
         <ul className="flex w-full max-w-[600px] flex-col gap-7 lg:max-w-[498px] lg:shrink-0 lg:gap-0">

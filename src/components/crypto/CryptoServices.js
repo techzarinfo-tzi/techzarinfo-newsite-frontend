@@ -10,27 +10,88 @@ const services = [
   {
     icon: Bitcoin,
     title: "Centralized Crypto Exchange Development",
-    text: "Want more control over your crypto business? Then get our centralized crypto exchange development services that puts trading, users, and platform operations under your control.",
+    text: (
+      <>
+        Want more control over your crypto business? Then get our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/centralized-crypto-exchange-development-companies-in-uk"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold underline decoration-[#002461]/40 underline-offset-2 transition-colors hover:text-[#0057d9] hover:decoration-current"
+        >
+          centralized crypto exchange development services
+        </a>{" "}
+        that puts trading, users, and platform operations under your control.
+      </>
+    ),
   },
   {
     icon: Network,
     title: "Decentralized Exchange Development",
-    text: "Planning to build a crypto exchange without controlling the user assets? Our decentralized exchange development services help you create a peer-to-peer trading platform.",
+    text: (
+      <>
+        Planning to build a crypto exchange without controlling the user assets? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/5-best-decentralized-crypto-exchange-development-companies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          decentralized exchange development services
+        </a>{" "}
+        help you create a peer-to-peer trading platform.
+      </>
+    ),
   },
   {
     icon: Tag,
     title: "White Label Crypto Exchange Solutions",
-    text: "Have an idea for your own crypto exchange but worried about the time and cost of development? Our white label crypto exchange development solutions provide a ready-made trading platform.",
+    text: (
+      <>
+        Have an idea for your own crypto exchange but worried about the time and cost of development? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/how-white-label-solutions-reduce-the-cost-of-crypto-exchange-development"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          white label crypto exchange development solutions
+        </a>{" "}
+        provide a ready-made trading platform.
+      </>
+    ),
   },
   {
     icon: Combine,
     title: "Hybrid Exchange Development",
-    text: "Looking to combine the control of centralized exchanges with the flexibility of decentralized platforms? Our hybrid exchange development services bring CEX and DEX functionalities together.",
+    text: (
+      <>
+        Looking to combine the control of centralized exchanges with the flexibility of decentralized platforms? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/how-hybrid-crypto-exchange-development-cost-effective-for-cryptopreneurs"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          hybrid exchange development services
+        </a>{" "}
+        bring CEX and DEX functionalities together.
+      </>
+    ),
   },
   {
     icon: Wallet,
     title: "Crypto Wallet Development",
-    text: "Need a secure way for your traders to manage multiple digital assets? Our crypto wallet development solutions help businesses build multi-currency wallets with effortless transactions.",
+    text: (
+      <>
+        Need a secure way for your traders to manage multiple digital assets? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/top-10-crypto-wallet-development-companies-in-india"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          crypto wallet development solutions
+        </a>{" "}
+        help businesses build multi-currency wallets with effortless transactions.
+      </>
+    ),
   },
   {
     icon: Landmark,
@@ -45,12 +106,36 @@ const services = [
   {
     icon: CreditCard,
     title: "Cryptocurrency Payment Gateway Development",
-    text: "Get ready to accept crypto payments from your customer. Our cryptocurrency payment gateway development helps businesses accept digital asset payments across the globe.",
+    text: (
+      <>
+        Get ready to accept crypto payments from your customer. Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/top-5-crypto-payment-gateway-development-companies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          cryptocurrency payment gateway development
+        </a>{" "}
+        helps businesses accept digital asset payments across the globe.
+      </>
+    ),
   },
   {
     icon: ArrowLeftRight,
     title: "P2P Crypto Exchange Development",
-    text: "Looking to create a crypto trading platform without relying on traditional intermediaries? Our P2P crypto exchange development services enable your traders to trade digital assets directly.",
+    text: (
+      <>
+        Looking to create a crypto trading platform without relying on traditional intermediaries? Our{" "}
+        <a
+          href="https://www.techzarinfo.com/blogs/top-5-p2p-crypto-exchange-development-companies"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          P2P crypto exchange development services
+        </a>{" "}
+        enable your traders to trade digital assets directly.
+      </>
+    ),
   },
 ];
 
@@ -236,9 +321,8 @@ export default function CryptoServices() {
             Our Iconic Cryptocurrency Exchange Development Services
           </h2>
           <p className="mx-auto mt-4 max-w-[760px] text-base leading-[1.4] text-[#002461] lg:mt-5 lg:text-[17px]">
-            Launch a secure, feature-rich cryptocurrency exchange without overspending. Our
-            cost-effective solutions are built to scale, helping startups and enterprises enter the
-            crypto market with confidence
+            Launch a secure, feature-rich cryptocurrency exchange without overspending. Our cryptocurrency exchange development services help startups and enterprises enter the crypto market with confidence.
+
           </p>
         </div>
 
