@@ -9,30 +9,36 @@ import Image from "next/image";
 // Enter/Space) keeps it open. Below md the cards stack and open downwards, each strip showing its
 // title.
 //
-// Image: public/hire-a-developer/your-project-need/1.webp (rendered at 2x from the supplied 1.svg),
-// used on every card for now; give a card its own `image` to replace it.
-const IMAGE = "/hire-a-developer/your-project-need/1.webp";
+// Images: public/hire-a-developer/your-project-need/, one per card. 1.webp was rendered from the
+// supplied 1.svg and fastonboard.webp is the photo inside the supplied fastonboard.svg (an SVG that
+// only wraps one PNG, which Next can't compress); the other cards use the supplied PNGs.
+const IMAGE_DIR = "/hire-a-developer/your-project-need";
 
 // Only the first card's text is in the design; the rest are placeholders to replace.
 const CARDS = [
   {
     title: "Custom-Tailored Development",
+    image: `${IMAGE_DIR}/1.webp`,
     text: "Every project is designed around your unique workflow and goals. We create solutions that completely suit your business model.",
   },
   {
     title: "Faster Onboarding",
+    image: `${IMAGE_DIR}/fastonboard.webp`,
     text: "Skilled AI engineers, architects and product specialists join your project in days, not weeks, with a simple hiring process.",
   },
   {
     title: "Specialist Expertise",
+    image: `${IMAGE_DIR}/specialist.png`,
     text: "Full-stack developers, cloud engineers and Claude AI developers who bring hands-on experience to every part of your build.",
   },
   {
     title: "Flexible Engagement",
+    image: `${IMAGE_DIR}/flexible.png`,
     text: "Scale your team up or down as your project evolves, with hiring models that fit your timeline and budget.",
   },
   {
     title: "Transparent Collaboration",
+    image: `${IMAGE_DIR}/transport.png`,
     text: "Regular updates, clear communication and full visibility, so you always know where your project stands.",
   },
 ];
@@ -92,7 +98,7 @@ export default function  HireWhyExpert() {
               className="group relative min-h-12 min-w-0 basis-0 overflow-hidden rounded-xl text-left transition-[flex-grow] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1f6ff0] motion-reduce:transition-none md:min-h-0 md:min-w-3"
             >
               <Image
-                src={card.image ?? IMAGE}
+                src={card.image}
                 alt=""
                 fill
                 sizes="(min-width: 768px) 60vw, 100vw"

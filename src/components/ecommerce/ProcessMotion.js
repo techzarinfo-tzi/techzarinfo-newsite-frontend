@@ -38,5 +38,5 @@ export default function ProcessMotion({ children, className }) {
     <div ref={ref} className={className}>
       {children}
     </div>
-  );
+  ); 
 }

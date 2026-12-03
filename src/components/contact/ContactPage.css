@@ -1,40 +1,48 @@
-/* Contact Us page (ContactPageSection.js). The form is the site's contact form, styled by
-   ContactUsSection.css (.cu-*); this file sets the size variables it reads (--u and friends) for
-   the form column, and lays out the page: sky-blue backdrop, heading, the white card (map + form)
-   and the phone / email cards. */
+/* Contact Us page (ContactPageSection.js), built to the Figma "Contact Us" frame (1440 wide).
+   The form is the site's contact form, styled by ContactUsSection.css (.cu-*); this file sets the
+   size and colour variables it reads (--u, --ink, --field-*) and the Figma field metrics for the
+   form column, and lays out the page: sky-blue backdrop, heading, the white card (map + form) and
+   the phone / email cards.
+
+   --s is one Figma pixel: the 1440 frame scaled to the viewport, never past 1:1. Desktop sizes are
+   the Figma values times --s; tablet and phone have their own sizes at the end. */
 
 .cp {
+  --s: min(100vw / 1440, 1px);
   container-type: inline-size;
   position: relative;
   isolation: isolate;
-  padding: clamp(112px, 11vw, 168px) 16px clamp(56px, 6vw, 96px);
-  background: linear-gradient(180deg, #67adf6 0%, #7db8f7 22%, #9cc8f9 52%, #bcdafb 80%, #d3e6fc 100%);
-  color: #062964;
+  padding: max(150px, calc(180 * var(--s))) 16px calc(130 * var(--s));
+  background: linear-gradient(180deg, #61afff 0%, #c8e3ff 100%);
+  color: #002461;
 }
 
 .cp-title {
-  max-width: 14.5em;
+  width: calc(754 * var(--s));
+  max-width: 100%;
   margin: 0 auto;
-  color: #17388a;
-  font-size: clamp(30px, 3.95vw, 56px);
-  font-weight: 500;
-  line-height: 1.25;
-  letter-spacing: -0.012em;
+  translate: calc(-12 * var(--s)) 0;
+  background: linear-gradient(90deg, #002461 0%, #4a70af 50%, #002461 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-size: calc(58.631 * var(--s));
+  font-weight: 600;
+  line-height: 1.26;
   text-align: center;
-  text-wrap: balance;
 }
 
 /* ---------- Card ---------- */
 .cp-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
-  gap: clamp(20px, 3.6cqw, 52px);
-  max-width: 1296px;
-  margin: clamp(28px, 3.4vw, 50px) auto 0;
-  padding: clamp(14px, 2.5cqw, 36px) clamp(14px, 3.6cqw, 52px) clamp(14px, 2.2cqw, 30px) clamp(14px, 2.5cqw, 36px);
-  border-radius: clamp(14px, 1.3cqw, 18px);
+  grid-template-columns: minmax(0, calc(595 * var(--s))) minmax(0, calc(523 * var(--s)));
+  justify-content: space-between;
+  width: calc(1283 * var(--s));
+  max-width: 100%;
+  margin: calc(64 * var(--s)) auto 0;
+  padding: calc(33 * var(--s)) calc(78 * var(--s)) calc(28 * var(--s)) calc(34 * var(--s));
+  border-radius: calc(15 * var(--s));
   background: #fff;
-  box-shadow: 0 24px 60px -24px rgba(6, 41, 100, 0.28);
 }
 
 .cp-map-col {
@@ -45,29 +53,33 @@
 
 .cp-map {
   width: 100%;
-  aspect-ratio: 221 / 224;
-  border-radius: clamp(8px, 0.7cqw, 10px);
+  aspect-ratio: 595 / 606;
+  border-radius: calc(10 * var(--s));
 }
 
 .cp-social {
   display: flex;
-  gap: 14px;
-  margin: 16px 0 0;
+  gap: calc(13.351 * var(--s));
+  margin: calc(28 * var(--s)) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .cp-social a {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  color: #0b2a6b;
-  transition: color 0.2s ease, transform 0.2s ease;
+  display: block;
+  width: calc(26 * var(--s));
+  height: calc(26 * var(--s));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cp-social img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .cp-social a:hover {
-  color: #0a6ff0;
+  opacity: 0.75;
   transform: translateY(-2px);
 }
 
@@ -77,35 +89,109 @@
   border-radius: 4px;
 }
 
-.cp-social svg {
-  width: 20px;
-  height: 20px;
-}
-
-/* The form column sets the contact form's design unit from its own width (the form is ~560
-   units wide), so its fields keep the reference proportions at every size. */
+/* The form column sets the contact form's design unit from its own width (the Figma form is 523
+   wide), and centres the form on the map (the space under it matches the social row's). */
 .cp-form-col {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   justify-content: center;
   min-width: 0;
+  padding-bottom: calc(54 * var(--s));
 }
 
 .cp-form {
-  --u: clamp(0.62px, calc(100cqw / 560), 1px);
-  --ink: #062964;
-  --field-bg: #ecf4fe;
-  --field-line: #93b3e6;
+  --u: clamp(0.56px, calc(100cqw / 523), 1px);
+  --ink: #002461;
+  --field-bg: #eef6ff;
+  --field-line: #689fff;
   /* Used by the contact form's phone-size rules (ContactUsSection.css) */
   --cu-h: 8px;
   position: relative;
-  padding-bottom: calc(34 * var(--u));
   color: var(--ink);
 }
 
+/* Figma field metrics: 18.27 text, 18.27 / 29.69 padding, 1.14 border, 11.42 corners */
 .cp-form .cu-form {
-  gap: calc(18 * var(--u));
+  gap: calc(20 * var(--u));
+}
+
+.cp-form .cu-row {
+  gap: calc(9.135 * var(--u));
+}
+
+.cp-form .cu-input {
+  height: calc(61.83 * var(--u));
+  padding: 0 calc(29.69 * var(--u));
+  border-width: calc(1.142 * var(--u));
+  border-radius: calc(11.419 * var(--u));
+  font-size: calc(18.271 * var(--u));
+}
+
+/* The select triggers take the plain Figma field look (the shared form's are frosted glass) */
+.cp-form .cu-input.cs-trigger {
+  position: relative;
+  padding-right: calc(60 * var(--u));
+  border-color: var(--field-line);
+  background: var(--field-bg);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+.cp-form .cu-input.cs-trigger:focus-visible,
+.cp-form .cu-input.cs-trigger[data-open] {
+  border-color: #0a6ff0;
+  box-shadow: 0 0 0 calc(3 * var(--u)) rgba(10, 111, 240, 0.16);
+}
+
+.cp-form .cu-input.cs-trigger[data-invalid] {
+  border-color: #e5484d;
+}
+
+/* The Figma chevron in place of the shared one; it still flips while the list is open */
+.cp-form .cs-chevron {
+  visibility: hidden;
+}
+
+.cp-form .cs-trigger::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(19.4 * var(--u));
+  width: calc(20.555 * var(--u));
+  height: calc(20.555 * var(--u));
+  background: url("/contact/chevron.svg") center / contain no-repeat;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition: rotate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cp-form .cs-trigger[data-open]::after {
+  rotate: 180deg;
+}
+
+.cp-form .cu-phone,
+.cp-form .cu-dial {
+  gap: calc(11.419 * var(--u));
+}
+
+.cp-form .cu-flag {
+  width: calc(21.377 * var(--u));
+}
+
+.cp-form .cu-message {
+  height: calc(151.876 * var(--u));
+  padding-top: calc(18.271 * var(--u));
+  padding-bottom: calc(18.271 * var(--u));
+}
+
+.cp-form .cu-submit {
+  height: calc(67.66 * var(--u));
+  border: calc(1.142 * var(--u)) solid var(--field-line);
+  border-radius: calc(11.419 * var(--u));
+  background: linear-gradient(96.47deg, #0084ff 0.18%, #002461 98.49%);
+  font-size: calc(22.838 * var(--u));
 }
 
 /* In the envelope the error floats above the letter; here it sits above the first field */
@@ -124,24 +210,27 @@
 .cp-reach {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  max-width: 1296px;
-  margin: clamp(18px, 2.2vw, 30px) auto 0;
+  width: calc(1283 * var(--s));
+  max-width: 100%;
+  margin: calc(30 * var(--s)) auto 0;
 }
 
 .cp-chip {
   display: flex;
   align-items: center;
-  gap: clamp(12px, 1.2vw, 18px);
-  padding: clamp(12px, 1.1vw, 16px) clamp(14px, 1.6vw, 24px) clamp(12px, 1.1vw, 16px) clamp(12px, 1.1vw, 16px);
-  border-radius: 14px;
+  gap: calc(9 * var(--s));
+  min-width: calc(408 * var(--s));
+  min-height: calc(123 * var(--s));
+  padding: calc(18 * var(--s)) calc(19 * var(--s)) calc(18 * var(--s)) calc(17 * var(--s));
+  border-radius: calc(20 * var(--s));
   background: #fff;
-  box-shadow: 0 12px 30px -16px rgba(6, 41, 100, 0.3);
-  color: #0b1f4d;
-  font-size: clamp(15px, 1.35vw, 19px);
-  font-weight: 500;
-  line-height: 1.35;
+  color: #002461;
+  font-size: calc(25 * var(--s));
+  font-weight: 600;
+  line-height: 1.26;
   text-decoration: none;
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -178,33 +267,87 @@ a.cp-chip:focus-visible {
   display: grid;
   flex: none;
   place-items: center;
-  width: clamp(48px, 4.6vw, 66px);
-  height: clamp(48px, 4.6vw, 66px);
-  border-radius: clamp(10px, 1vw, 14px);
-  background: linear-gradient(145deg, #5aa6ff 0%, #2f80f6 45%, #1a64e6 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 6px 14px -6px rgba(26, 100, 230, 0.6);
-  color: #fff;
+  width: calc(86 * var(--s));
+  height: calc(86 * var(--s));
+  border-radius: calc(22.843 * var(--s));
+  background: linear-gradient(180deg, #007dff 0%, #84befb 100%);
 }
 
-.cp-chip-icon svg {
-  width: 52%;
-  height: 52%;
+.cp-chip-icon img {
+  display: block;
+  width: calc(54.823 * var(--s));
+  height: calc(54.823 * var(--s));
 }
 
 /* ---------- Tablet and phone: map above the form ---------- */
 @media (max-width: 899px) {
+  .cp {
+    padding: 112px 16px 56px;
+  }
+
+  .cp-title {
+    width: auto;
+    max-width: 14.5em;
+    translate: none;
+    font-size: clamp(28px, 6vw, 44px);
+  }
+
   .cp-card {
     grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    width: auto;
+    margin-top: 28px;
     padding: 16px;
+    border-radius: 15px;
   }
 
   .cp-map {
     aspect-ratio: 4 / 3;
+    border-radius: 10px;
+  }
+
+  .cp-social {
+    gap: 13px;
+    margin-top: 16px;
+  }
+
+  .cp-social a {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cp-form-col {
+    padding-bottom: 0;
   }
 
   .cp-form {
     --u: clamp(0.62px, calc(100cqw / 600), 0.9px);
     padding: 4px 4px 12px;
+  }
+
+  .cp-reach {
+    width: auto;
+    margin-top: 20px;
+  }
+
+  .cp-chip {
+    gap: 10px;
+    min-width: 0;
+    min-height: 0;
+    padding: 14px 18px 14px 14px;
+    border-radius: 16px;
+    font-size: 17px;
+  }
+
+  .cp-chip-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+  }
+
+  .cp-chip-icon img {
+    width: 38px;
+    height: 38px;
   }
 }
 
