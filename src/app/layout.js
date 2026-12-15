@@ -12,7 +12,7 @@ import HiddenOn from "@/components/common/HiddenOn";
 import StructuredData from "@/components/common/StructuredData";
 
 // Pages that skip the site-wide Testimonials and "How can we help you ?" sections
-const FOOTER_ONLY_PAGES = ["/about", "/contact-us"];
+const FOOTER_ONLY_PAGES = ["/about", "/contact-us", "/transport-management-software"];
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({

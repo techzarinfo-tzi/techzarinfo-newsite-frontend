@@ -19,6 +19,7 @@ const PAGES = [
   { path: "/custom-crm-solutions", priority: 0.9 },
   { path: "/cmms-application", priority: 0.9 },
   { path: "/school-management-system-software", priority: 0.9 },
+  { path: "/transport-management-software", priority: 0.9 },
   // Company
   { path: "/about", priority: 0.7 },
   { path: "/careers", priority: 0.7, changeFrequency: "weekly" },
