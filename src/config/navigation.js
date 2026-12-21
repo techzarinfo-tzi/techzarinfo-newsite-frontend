@@ -67,6 +67,7 @@ export const productsMenu = {
     { name: "CMMS", description: "Computerized Maintenance Management", href: "/cmms-application" },
     { name: "SMS", description: "Student Management System", href: "/school-management-system-software" },
     { name: "ZAAR", description: "Field Reporting Solution", href: "/field-reporting-app-development" },
+    { name: "Logistics", description: "Fleet Management Software", href: "/fleet-management-software-development" },
   ],
 };
 
