@@ -67,7 +67,7 @@ export default function BankingCta() {
   const shown = useRevealed(ref);
 
   return (
-    <section data-guide="bankingCta" className="bg-white px-4 pt-6 pb-14 sm:px-6 lg:px-8 lg:pt-10 lg:pb-20">
+    <section data-guide="bankingCta" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <noscript>
         <style>{`.crypto-ind-card { opacity: 1 !important; transform: none !important; }`}</style>
       </noscript>

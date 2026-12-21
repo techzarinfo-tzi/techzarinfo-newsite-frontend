@@ -113,7 +113,7 @@ const LOCATIONS = [
       {
         city: "Kuala Lumpur",
         address: "6, Jalan Bullion Mewah 10, Taman Bullion Mewah, 68100, Kuala Lumpur.",
-        phones: [["+60-146634733", "+60146634733"]],
+        phones: [["+60-1137438536", "+601137438536"]],
       },
     ],
   },

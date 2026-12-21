@@ -142,7 +142,7 @@ export default function EcommerceProcess({
   // Animated: the section content sits in ProcessMotion, which plays the pieces as they scroll in
   const Wrap = animated ? ProcessMotion : "div";
   return (
-    <section data-guide={guide} className="relative bg-white px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+    <section data-guide={guide} className="relative bg-white px-4 section-y sm:px-6 lg:px-8">
       <Wrap>
       <h2 className="mx-auto max-w-[620px] text-center text-[28px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[42px]">
         {title}

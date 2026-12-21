@@ -63,10 +63,12 @@ export default function ErpBenefits({
   guide = "erpBenefits",
 }) {
   return (
-    <section data-guide={guide} className="relative overflow-hidden bg-white px-4 pt-16 pb-20 sm:px-6 lg:px-8 lg:pt-[104px] lg:pb-[110px]">
+    <section data-guide={guide} className="section-y relative overflow-hidden bg-white px-4 sm:px-6 lg:px-8">
       {/* The glowing horizon: three parallel arcs (the tops of three equal circles stacked ~40px
-          apart at 1440), each breathing on its own slow loop (.benefit-arc in globals.css) */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [--arc-gap:clamp(26px,2.8vw,40px)] [--arc-top:clamp(150px,13.7vw,197px)]">
+          apart at 1440), each breathing on its own slow loop (.benefit-arc in globals.css).
+          --arc-shift keeps them in place under the heading: the design's top padding (64px, 104px
+          from lg) less the site's section spacing (--section-y, globals.css). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [--arc-gap:clamp(26px,2.8vw,40px)] [--arc-shift:16px] sm:[--arc-shift:8px] lg:[--arc-shift:40px] [--arc-top:calc(clamp(150px,13.7vw,197px)-var(--arc-shift))]">
         {/* Top: a soft, wide glow band */}
         <div
           className="benefit-arc absolute top-[calc(var(--arc-top)-var(--arc-gap))] left-1/2 aspect-square w-[max(103vw,900px)] -translate-x-1/2 rounded-full border border-[rgba(150,192,255,0.45)] shadow-[0_0_36px_14px_rgba(130,180,255,0.32)]"

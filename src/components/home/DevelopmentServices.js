@@ -39,7 +39,7 @@ const services = [
 
 export default function DevelopmentServices() {
   return (
-    <section data-guide="devServices" className="overflow-x-clip py-8 sm:py-12 lg:py-16">
+    <section data-guide="devServices" className="overflow-x-clip section-y">
       {/* Title travels with the card stack inside the same pinned, viewport-centred block —
           see ServiceSequence — instead of scrolling away while the cards stay behind.*/}
       <ServiceSequence

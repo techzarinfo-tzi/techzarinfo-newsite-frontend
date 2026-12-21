@@ -7,7 +7,7 @@ import Image from "next/image";
 // section rises in with the page's RevealEach. Below lg the illustration moves under the text.
 export default function ZaarTools() {
   return (
-    <section data-guide="zaarTools" className="overflow-hidden bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="zaarTools" className="overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-[1215px] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-12">
         <div>
           <h2 className="max-w-[620px] text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">

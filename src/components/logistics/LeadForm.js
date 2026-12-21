@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { FieldInput, FieldSelect } from "./LeadFields";
 import LogisticsButton from "./LogisticsButton";
+import { sendLeadToCrm } from "@/lib/crmLeadService";
 
 // The logistics lead form ("Submit Request"), used twice on the page:
 //   layout "inline":  the hero card, four inputs over three selects and the button (desktop)
@@ -56,6 +57,18 @@ export default function LeadForm({ layout = "inline", idPrefix = "lead" }) {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.status !== 1) throw new Error(body.message || body.errors?.[0]?.msg || FAILED);
+      // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails the form)
+      sendLeadToCrm({
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        requirement: data.need,
+        source: "Logistics Landing Page",
+        startTime: data.timeline || "Not specified",
+        company: data.company,
+        fleetSize: data.fleet,
+        page: window.location.pathname,
+      });
       formRef.current?.reset();
       setStatus({ ok: true, text: "Thank you! Our logistics team will contact you shortly." });
     } catch (err) {

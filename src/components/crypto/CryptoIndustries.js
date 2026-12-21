@@ -66,7 +66,7 @@ export default function CryptoIndustries() {
   const shown = useRevealed(gridRef);
 
   return (
-    <section data-guide="cryptoIndustries" className="relative overflow-hidden bg-white px-4 pt-14 pb-16 sm:px-6 sm:pt-16 lg:px-8 lg:pt-[92px] lg:pb-[120px]">
+    <section data-guide="cryptoIndustries" className="relative overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8">
       <noscript>
         <style>{`.crypto-ind-card { opacity: 1 !important; transform: none !important; }`}</style>
       </noscript>

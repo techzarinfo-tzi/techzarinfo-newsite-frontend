@@ -5,9 +5,10 @@ import { servicesMenu } from "@/config/navigation";
 import GlassSelect from "@/components/common/GlassSelect";
 import CountrySelect from "./CountrySelect";
 import { useCountries } from "./useCountries";
+import { sendLeadToCrm } from "@/lib/crmLeadService";
 
-// The website's contact enquiry form: name, email, phone (with the selected country's code),
-// country, service and message, posted to the backend's /store-data (saved as a Contact enquiry
+// The website's contact enquiry form: name, email, country, service, phone (with the selected
+// country's code) and message, posted to the backend's /store-data (saved as a Contact enquiry
 // and emailed to sales). Shared by the site-wide "How can we help you ?" section (inside its
 // envelope letter) and the Contact Us page. Styled by ContactUsSection.css (.cu-* classes); the
 // parent sets the size variables (--u, --ink, --field-bg, --field-line).
@@ -68,18 +69,30 @@ export default function ContactForm({ ref, live = true, onSent, idPrefix = "cu",
     e.preventDefault();
     if (sending) return;
     const data = Object.fromEntries(new FormData(e.currentTarget));
+    const phone = `${dial}${String(data.phone).replace(/\D/g, "")}`;
     setSending(true);
     setError("");
     try {
       const res = await fetch(`${apiUrl}/store-data`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, phone: `${dial}${String(data.phone).replace(/\D/g, "")}` }),
+        body: JSON.stringify({ ...data, phone }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.status !== 1) {
         throw new Error(body.message || body.errors?.[0]?.msg || "We couldn't send your request, please try again later");
       }
+      // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails the form)
+      sendLeadToCrm({
+        name: data.name,
+        email: data.email,
+        phone,
+        requirement: data.service,
+        message: data.message,
+        country: data.country,
+        source: "Website Contact Form",
+        page: window.location.pathname,
+      });
       onSent?.();
     } catch (err) {
       setError(err instanceof TypeError ? "We couldn't send your request, please try again later" : err.message);
@@ -105,26 +118,7 @@ export default function ContactForm({ ref, live = true, onSent, idPrefix = "cu",
         <label className="sr-only" htmlFor={fid("email")}>Email</label>
         <input id={fid("email")} name="email" type="email" className="cu-input" placeholder="Email" autoComplete="email" required />
       </div>
-      <div className="cu-field" style={{ "--i": 2 }}>
-        <div className="cu-input cu-phone">
-          <span className="cu-dial" aria-hidden="true">
-            <DialFlag country={country} countries={countries} />
-            {dial}
-          </span>
-          <label className="sr-only" htmlFor={fid("phone")}>Phone number ({dial})</label>
-          <input
-            id={fid("phone")}
-            name="phone"
-            type="tel"
-            inputMode="numeric"
-            autoComplete="tel-national"
-            pattern="[0-9 \-]{5,}"
-            maxLength={15 - dial.length}
-            required
-          />
-        </div>
-      </div>
-      <div className="cu-field cu-row" style={{ "--i": 3 }}>
+      <div className="cu-field cu-row" style={{ "--i": 2 }}>
         <div className="cu-select">
           <label className="sr-only" htmlFor={fid("country")}>Country</label>
           <CountrySelect
@@ -156,6 +150,26 @@ export default function ContactForm({ ref, live = true, onSent, idPrefix = "cu",
             listLabel="Services"
             minWidth={260}
             disabled={!live}
+            required
+          />
+        </div>
+      </div>
+      {/* Phone comes after Country, so picking a country first sets the dial code shown here */}
+      <div className="cu-field" style={{ "--i": 3 }}>
+        <div className="cu-input cu-phone">
+          <span className="cu-dial" aria-hidden="true">
+            <DialFlag country={country} countries={countries} />
+            {dial}
+          </span>
+          <label className="sr-only" htmlFor={fid("phone")}>Phone number ({dial})</label>
+          <input
+            id={fid("phone")}
+            name="phone"
+            type="tel"
+            inputMode="numeric"
+            autoComplete="tel-national"
+            pattern="[0-9 \-]{5,}"
+            maxLength={15 - dial.length}
             required
           />
         </div>

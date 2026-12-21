@@ -5,6 +5,7 @@ import CrmOneStopServices from "@/components/crm/CrmOneStopServices";
 import CrmBenefits from "@/components/crm/CrmBenefits";
 import CrmDecodeLosses from "@/components/crm/CrmDecodeLosses";
 import CrmFeatures from "@/components/crm/CrmFeatures";
+import CrmProcess from "@/components/crm/CrmProcess";
 import CrmWhyRecognized from "@/components/crm/CrmWhyRecognized";
 import CrmIndustries from "@/components/crm/CrmIndustries";
 import CrmTechnologies from "@/components/crm/CrmTechnologies";
@@ -43,6 +44,7 @@ export default function CustomCrmSolutionsPage() {
       <CrmBenefits />
       <CrmDecodeLosses />
       <CrmFeatures />
+      <CrmProcess />
       <CrmWhyRecognized />
       <CrmIndustries />
       <CrmTechnologies />

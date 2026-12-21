@@ -4,7 +4,9 @@ const slug = (label) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/(^-|-$)/g, "");
 
-const toLinks = (base, labels) => labels.map((label) => ({ label, href: `${base}/${slug(label)}` }));
+// A plain label links to `${base}/${slug(label)}`; a { label, href } entry links to its own page
+const toLinks = (base, labels) =>
+  labels.map((entry) => (typeof entry === "string" ? { label: entry, href: `${base}/${slug(entry)}` } : entry));
 
 export const footerColumns = [
   {
@@ -27,9 +29,10 @@ export const footerColumns = [
       "Web Application Development",
       "Digital Marketing Services",
       "Robotics Process Automation",
-      "Artificial Intelligence",
+      // Same names and pages as the navbar's Services menu (config/navigation.js)
+      { label: "AI App Development", href: "/artificial-intelligence" },
       "Internet Of Things",
-      "Digital Banking",
+      { label: "Fintech Development", href: "/smart-digital-banking-solution" },
       "Enterprises Software Solutions",
       "Engineering Business Automation",
     ]),

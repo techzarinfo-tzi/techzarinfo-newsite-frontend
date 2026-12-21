@@ -74,7 +74,7 @@ export default function CrmOneStopServices() {
   return (
     <section
       data-guide="crmOneStop"
-      className="relative overflow-hidden bg-white px-4 pt-12 pb-12 sm:px-6 sm:pt-14 lg:px-8 lg:pt-[84px] lg:pb-14"
+      className="relative overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.crm-os { opacity: 1 !important; transform: none !important; }`}</style>

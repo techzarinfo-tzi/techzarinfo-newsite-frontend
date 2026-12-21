@@ -112,7 +112,7 @@ export default function WebTrusted() {
       aria-labelledby="web-trusted-title"
       data-guide="webTrusted"
       data-in={inView}
-      className="wt bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-[clamp(4rem,6vw,6rem)]"
+      className="wt bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.wt .wt-bar-fill { width: var(--share) !important; } .wt .wt-fade, .wt .wt-row, .wt .wt-rise { opacity: 1 !important; translate: 0 0 !important; }`}</style>

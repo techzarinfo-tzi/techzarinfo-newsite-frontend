@@ -255,7 +255,7 @@ export function RoadmapSection({ guide, title, text, content, titleWidth = "max-
     <section
       ref={sectionRef}
       data-guide={guide}
-      className="roadmap bg-white px-4 pt-14 pb-16 sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-[104px] lg:pb-[106px]"
+      className="roadmap bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <div className="text-center">
         <h2 className={`roadmap-rise mx-auto ${titleWidth} text-[32px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[40px]`}>

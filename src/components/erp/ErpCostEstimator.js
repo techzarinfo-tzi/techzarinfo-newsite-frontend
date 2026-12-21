@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Factory, HardHat, Hospital, House, LayoutGrid, ShoppingCart } from "lucide-react";
+import { sendLeadToCrm } from "@/lib/crmLeadService";
 
 const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
@@ -28,7 +29,7 @@ const QUESTIONS = [
     key: "modules",
     title: "Which Module Do You Want to Connect?",
     multiple: true,
-    options: ["CRM", "HRMS", "Payroll", "Accounting & Finance", "Manufacturing with Inventory & Warehouse", "Other"],
+    options: ["CRM", "HRMS", "Payroll", "Accounting & Finance", "Inventory & Warehouse", "Other"],
     error: "Please choose at least one module",
   },
   {
@@ -239,6 +240,30 @@ export default function ErpCostEstimator() {
       });
       const body = await res.json().catch(() => ({}));
       if (body.status === 1) {
+        // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails
+        // the form). A request the backend already had was sent to the CRM the first time, so skip it.
+        if (!body.data?.duplicate) {
+          sendLeadToCrm(
+            {
+              name: contact.name.trim(),
+              email: contact.email.trim(),
+              phone: `${contact.phoneCode} ${contact.phone.replace(/[\s-]/g, "")}`,
+              country: contact.country.trim(),
+              requirement: `ERP Software (${answers.industry})`,
+              message: [
+                `Industry: ${answers.industry}`,
+                `Modules: ${answers.modules.join(", ")}`,
+                `Features: ${answers.features.join(", ")}`,
+              ].join("\n"),
+              industry: answers.industry,
+              modules: answers.modules,
+              features: answers.features,
+              source: "ERP Cost Estimator",
+              page: window.location.pathname,
+            },
+            { dedupeKey: submissionId && `erp-estimate:${submissionId}` }
+          );
+        }
         setResult({ duplicate: Boolean(body.data?.duplicate), name: contact.name.trim() });
         setStep(4);
         return;
@@ -274,7 +299,7 @@ export default function ErpCostEstimator() {
   const describedBy = (field) => (errors[field] ? `est-${field}-error` : undefined);
 
   return (
-    <section data-guide="erpEstimator" className="bg-[#e8f1fd] px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="erpEstimator" className="bg-[#e8f1fd] px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[760px] text-center">
         <h2 className="mx-auto max-w-[560px] text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
           What Would Your ERP Cost for Your Business?

@@ -66,9 +66,10 @@ function MenuBody({ menu, idPrefix, compact, pathname, onSelect }) {
         <section key={group.id} aria-labelledby={`${idPrefix}-${group.id}`}>
           <h3
             id={`${idPrefix}-${group.id}`}
-            className={`text-sm font-semibold text-[#002461] ${compact ? "mb-1" : "mb-2"}`}
+            // Underlined so the category heading reads apart from the page links beneath it
+            className={`inline-block border-b-2 border-[#0A50A5] pb-1 text-sm font-semibold text-[#002461] ${compact ? "mb-2" : "mb-3"}`}
           >
-            {group.title} 
+            {group.title}
           </h3>
           <ul className={compact ? undefined : "space-y-0.5"}>
             {group.links.map((item) => (

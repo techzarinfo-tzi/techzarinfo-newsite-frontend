@@ -16,7 +16,7 @@ export default function BlockchainWhatIs({
   ),
 }) {
   return (
-    <section className="bg-white px-4 py-12 sm:px-6 sm:py-14 lg:pt-[84px] lg:pr-8 lg:pb-16 lg:pl-[clamp(2rem,10.35vw,11rem)]">
+    <section className="section-y bg-white px-4 sm:px-6 lg:pr-8 lg:pl-[clamp(2rem,10.35vw,11rem)]">
       <h2 className="max-w-[16em] text-[32px] font-semibold  leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[40px]">
         {title}
       </h2>

@@ -72,7 +72,7 @@ export default function MobileDelivered() {
   const current = active % N;
 
   return (
-    <section data-guide="mobileDelivered" className="overflow-x-clip bg-white py-8 sm:py-10 lg:py-12">
+    <section data-guide="mobileDelivered" className="overflow-x-clip bg-white section-y">
       {/* Title and intro, styled as the site's section headings (TestimonialsHeading.js) */}
       <div className="mx-auto max-w-[800px] px-4 text-center sm:px-6">
         <h2 className="text-[26px] font-bold leading-[1.2] text-[#002148] sm:text-[32px] lg:text-[36px]">

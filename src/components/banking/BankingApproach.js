@@ -58,7 +58,7 @@ export default function BankingApproach() {
   return (
     <section
       data-guide="bankingApproach"
-      className={`approach bg-white px-4 py-14 sm:px-6 sm:py-16 lg:py-[clamp(64px,6vw,96px)] ${shown ? "is-shown" : ""}`}
+      className={`approach bg-white px-4 section-y sm:px-6 ${shown ? "is-shown" : ""}`}
     >
       <noscript>
         <style>{`.approach * { opacity: 1 !important; transform: none !important; animation: none !important; }`}</style>

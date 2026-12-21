@@ -130,7 +130,7 @@ function Card({ card, className, style }) {
 
 export default function Solutions() {
   return (
-    <section data-guide="solutions" className="relative bg-white py-14 sm:py-16 lg:py-20">
+    <section data-guide="solutions" className="relative bg-white section-y">
       {/* Concentric rings: placeholder for the animated wave background (asset + motion to follow).
           Sized to frame the desktop scatter-board's square footprint, so it only renders from lg
           up — below that the cards stack into a much taller list and the rings would simply cut

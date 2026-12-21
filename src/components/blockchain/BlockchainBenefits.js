@@ -66,33 +66,32 @@ const benefits = [
 // Each card has its label top-left, title and copy at the bottom, and the icon centred on the right.
 // Icons are drawn at a shared fraction of their natural size (--icon-unit = px per natural px), so
 // their relative sizes match the design. Two equal columns on tablet, one column on mobile.
-// Desktop fits one screen: the section is 100svh tall (min-h-fit lets it grow rather than clip if a
-// screen is too short for the copy), the band takes what the heading leaves and the three rows share
-// it. The top padding clears the floating navbar. Heading, spacing, title and icon sizes are fluid
-// with the viewport height (clamp on svh), reaching the full design values on screens ~960px tall.
+// Sized like the other pages' sections: the site's standard section heading (28/34/40px), fixed
+// design spacing, and cards that grow with their copy (each row is as tall as its tallest card),
+// so nothing is squeezed or clipped on shorter screens.
 export default function BlockchainBenefits() {
   return (
-    <section data-guide="bcBenefits" className="bg-white lg:flex lg:h-svh lg:min-h-fit lg:flex-col">
-      <div className="px-4 pt-14 pb-8 text-center sm:px-6 sm:pt-[88px] sm:pb-6 lg:px-8 lg:pt-[92px] lg:pb-[clamp(12px,2svh,28px)]">
-        <h2 className="mx-auto max-w-[820px] text-[32px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[clamp(30px,4.4svh,44px)] lg:leading-[1.2]">
+    <section data-guide="bcBenefits" className="bg-white">
+      <div className="px-4 pt-14 pb-8 text-center sm:px-6 sm:pt-16 sm:pb-10 lg:px-8 lg:pt-[84px] lg:pb-12">
+        <h2 className="mx-auto max-w-[820px] text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
           Smart Business Benefits of AI-Powered <br className="hidden sm:block" />
           Blockchain Applications
         </h2>
       </div>
 
-      <div className="bg-linear-to-b from-[#eef6fe] to-[#f3f8fe] px-4 py-8 sm:px-6 sm:py-5 lg:flex lg:min-h-0 lg:flex-1 lg:flex-col lg:px-8 lg:pt-[clamp(10px,1.8svh,28px)] lg:pb-[clamp(14px,2.4svh,56px)]">
-        <ul className="mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-3 [--icon-unit:0.42px] sm:grid-cols-2 sm:gap-4 sm:[--icon-unit:0.44px] lg:flex-1 lg:grid-cols-12 lg:grid-rows-[repeat(3,minmax(min-content,1fr))] lg:gap-[clamp(10px,1.5svh,18px)] lg:[--icon-unit:clamp(0.34px,calc(0.42px+0.0008*(100svh-768px)),0.62px)]">
+      <div className="bg-linear-to-b from-[#eef6fe] to-[#f3f8fe] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
+        <ul className="mx-auto grid w-full max-w-[1240px] grid-cols-1 gap-3 [--icon-unit:0.42px] sm:grid-cols-2 sm:gap-4 sm:[--icon-unit:0.44px] lg:grid-cols-12 lg:gap-[18px] lg:[--icon-unit:clamp(0.44px,0.045vw,0.62px)]">
           {benefits.map(({ label, title, text, icon, w, h, span }) => (
             <li
               key={title}
-              className={`flex items-center gap-4 rounded-xl border border-white/70 bg-[#dceafb] p-5 shadow-[0_2px_10px_rgba(35,94,190,0.06)] sm:p-4 lg:gap-[clamp(14px,2svh,24px)] lg:rounded-[14px] lg:py-[clamp(12px,1.7svh,24px)] lg:pr-[clamp(20px,2.6svh,48px)] lg:pl-[clamp(20px,2.4svh,24px)] ${span}`}
+              className={`flex items-center gap-4 rounded-xl border border-white/70 bg-[#dceafb] p-5 shadow-[0_2px_10px_rgba(35,94,190,0.06)] sm:p-4 lg:gap-6 lg:rounded-[14px] lg:py-6 lg:pr-12 lg:pl-6 ${span}`}
             >
               <div className="flex min-w-0 flex-1 flex-col self-stretch">
                 <p className="text-[11px] font-medium leading-none text-[#4f6f9f] lg:text-xs">{label}</p>
-                <h3 className="mt-6 text-[17px] font-bold leading-[1.3] text-[#0c2f6e] sm:mt-auto sm:pt-5 lg:pt-[clamp(8px,1.3svh,24px)] lg:text-[clamp(17px,2.15svh,19px)]">
+                <h3 className="mt-6 text-[17px] font-bold leading-[1.3] text-[#0c2f6e] sm:mt-auto sm:pt-5 lg:pt-6 lg:text-[19px]">
                   {title}
                 </h3>
-                <p className="mt-2 max-w-[540px] text-[13px] leading-[1.5] text-[#4a5f82] lg:mt-[clamp(4px,0.9svh,8px)] lg:text-[clamp(13px,1.5svh,13.5px)] lg:leading-[1.45]">
+                <p className="mt-2 max-w-[540px] text-[13px] leading-[1.5] text-[#4a5f82] lg:text-[13.5px] lg:leading-[1.45]">
                   {text}
                 </p>
               </div>

@@ -52,9 +52,9 @@ export function SmsSplitSection({ guide, title, text, points: items, image, reve
       ref={sectionRef}
       data-guide={guide}
       data-inview={inView}
-      className={`cmms-act overflow-hidden bg-white px-4 py-14 sm:px-6 lg:py-[clamp(48px,5.8vw,84px)] ${
-        reverse ? "lg:pr-[clamp(2rem,6.25vw,90px)] lg:pl-4" : "lg:pr-0 lg:pl-[clamp(2rem,6.25vw,90px)]"
-      }`}
+      className={`cmms-act overflow-hidden bg-white px-4 section-y sm:px-6 ${
+ reverse ? "lg:pr-[clamp(2rem,6.25vw,90px)] lg:pl-4" : "lg:pr-0 lg:pl-[clamp(2rem,6.25vw,90px)]"
+ }`}
     >
       <noscript>
         <style>{`.cmms-act .act-anim { opacity: 1 !important; transform: none !important; }`}</style>

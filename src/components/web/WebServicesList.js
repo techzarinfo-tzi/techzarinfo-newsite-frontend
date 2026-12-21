@@ -48,7 +48,7 @@ export default function WebServicesList() {
       aria-labelledby="web-services-title"
       data-guide="webServices"
       data-in={inView}
-      className="group/ws bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-[clamp(4rem,6vw,6rem)]"
+      className="group/ws bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.ws-row { opacity: 1 !important; translate: 0 0 !important; }`}</style>

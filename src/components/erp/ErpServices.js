@@ -89,7 +89,7 @@ const erpServices = [
     text: (
       <>
         One delayed shipment, one missed deadline - and suddenly the whole
-        project's timeline is out of track. Our{" "}
+        project&apos;s timeline is out of track. Our{" "}
         <a
           href="https://www.techzarinfo.com/blogs/how-erp-software-improves-project-management-for-construction-companies"
           target="_blank"
@@ -210,7 +210,7 @@ export function ServicesFan({ guide, title, text, services, titleWidth = "max-w-
   };
 
   return (
-    <section data-guide={guide} className="overflow-x-clip bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide={guide} className="section-y overflow-x-clip bg-white px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[820px] text-center">
         <h2 className={`mx-auto ${titleWidth} text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]`}>
           {title}

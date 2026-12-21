@@ -98,7 +98,7 @@ export default function BlockchainCryptoServices() {
   const [open, setOpen] = useState(0);
 
   return (
-    <section data-guide="bcCrypto" className="bg-white px-4 pt-12 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8 lg:pt-16 lg:pb-14">
+    <section data-guide="bcCrypto" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <h2 className="mx-auto max-w-[720px] text-center text-[26px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[40px]">
         Our Blockchain Solutions Built for the New Digital Era{" "}
       </h2>

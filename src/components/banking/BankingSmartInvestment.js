@@ -81,7 +81,7 @@ export default function BankingSmartInvestment() {
     <section
       ref={sectionRef}
       data-guide="bankingSmartInvestment"
-      className={`smart-inv relative overflow-hidden px-4 pt-14 sm:px-6 sm:pt-16 lg:pt-[clamp(48px,4.5vw,72px)] lg:pr-[clamp(2rem,4vw,4rem)] lg:pl-[clamp(2rem,8vw,9rem)] ${shown ? "is-shown" : ""}`}
+      className={`smart-inv relative overflow-hidden px-4 section-t sm:px-6 lg:pr-[clamp(2rem,4vw,4rem)] lg:pl-[clamp(2rem,8vw,9rem)] ${shown ? "is-shown" : ""}`}
     >
       <noscript>
         <style>{`.smart-inv * { animation: none !important; }`}</style>

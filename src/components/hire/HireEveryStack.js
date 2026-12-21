@@ -119,7 +119,7 @@ export default function HireEveryStack() {
       aria-labelledby="hire-stack-title"
       data-guide="hireStack"
       data-in={inView}
-      className="stack relative isolate overflow-hidden bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-[clamp(4rem,6vw,6rem)]"
+      className="stack relative isolate overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       {/* Soft blue haze behind the orbit */}
       <div

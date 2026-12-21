@@ -34,8 +34,8 @@ export const servicesMenu = {
       id: "ai",
       title: "AI & Digital Transformation",
       links: [
-        { label: "Artificial Intelligence", href: "/artificial-intelligence" },
-        { label: "Digital Banking Development", href: "/smart-digital-banking-solution" },
+        { label: "AI App Development", href: "/artificial-intelligence" },
+        { label: "Fintech Development", href: "/smart-digital-banking-solution" },
       ],
     },
     {

@@ -80,7 +80,7 @@ export default function HireCommitments() {
       aria-labelledby="hire-commitments-title"
       data-guide="hireCommitments"
       data-in={inView}
-      className="hc bg-white px-4 py-16 sm:px-6 lg:px-8 lg:py-[clamp(4rem,6vw,6rem)]"
+      className="hc bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.hc .hc-card { opacity: 1 !important; translate: 0 0 !important; }`}</style>

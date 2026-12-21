@@ -112,7 +112,7 @@ export default function ErpTechnologies({
       ref={sectionRef}
       data-guide={guide}
       data-inview={inView}
-      className="erp-tech relative overflow-hidden bg-white px-4 pt-12 pb-14 sm:px-6 lg:pb-16 xl:px-0 xl:pt-6 xl:pb-20"
+      className="erp-tech relative overflow-hidden bg-white px-4 section-b pt-12 sm:px-6 xl:px-0 xl:pt-6"
     >
       <noscript>
         <style>{`.erp-tech .erp-tech-in { opacity: 1 !important; animation: none !important; }`}</style>

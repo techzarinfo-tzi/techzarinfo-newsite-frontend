@@ -88,6 +88,57 @@ export const guideSteps = {
     mood: "wave",
     text: "Ready when you are! Start a project or book a free demo, I'll be right here.",
   },
+  // Fleet Management Software page
+  fleetHero: {
+    side: "left",
+    mood: "wave",
+    text: "Hi, I'm your TZI AI guide! Let's build fleet software that keeps every vehicle and trip in view.",
+  },
+  fleetProblems: {
+    side: "right",
+    mood: "point",
+    text: "Sound familiar? Off-the-shelf tools bend your workflow; custom fleet software fits it instead.",
+  },
+  fleetServices: {
+    side: "left",
+    mood: "boost",
+    text: "Keep scrolling and the cards drive past: fleet, TMS, tracking, maintenance, apps and more.",
+  },
+  fleetFeatures: {
+    side: "right",
+    mood: "point",
+    text: "Watch the trucks roll! Live tracking, route planning, fuel monitoring and more, built into your system.",
+  },
+  fleetComparison: {
+    side: "left",
+    mood: "point",
+    text: "Side by side: off-the-shelf makes you adapt, custom software adapts to you. And it's yours to keep.",
+  },
+  fleetChecklist: {
+    side: "right",
+    mood: "hop",
+    text: "Shopping around? Check these six points, then grab a free project estimate. I'll take you there!",
+  },
+  fleetProcess: {
+    side: "left",
+    mood: "point",
+    text: "Follow the road: discovery, design, development, testing, launch and support, six steps to go live.",
+  },
+  fleetAudience: {
+    side: "right",
+    mood: "wave",
+    text: "Fleet owners, 3PLs, tankers, delivery fleets... swipe through and find yourself!",
+  },
+  fleetTech: {
+    side: "left",
+    mood: "boost",
+    text: "Our toolbox: React, Flutter, Node.js, Python, AWS, Google Maps and more, picked to fit your fleet.",
+  },
+  fleetCta: {
+    side: "left",
+    mood: "wave",
+    text: "Ready when you are! Fill in a few details and our team will send you a free project estimate.",
+  },
   // ZAAR (Field Reporting App) page
   zaarHero: {
     side: "left",
@@ -500,6 +551,11 @@ export const guideSteps = {
     side: "left",
     mood: "boost",
     text: "Deals, wins, leaderboards, tasks and chat. Scroll and watch the CRM come into focus!",
+  },
+  crmProcess: {
+    side: "right",
+    mood: "point",
+    text: "Discover, plan, customize, test, launch and support. Follow the road to your CRM!",
   },
   crmWhy: {
     side: "right",

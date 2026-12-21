@@ -65,9 +65,8 @@ function MarqueeRow({ files, reverse = false, duration }) {
 
 export default function Clients() {
   return (
-    <section data-guide="clients" className="bg-white py-14 sm:py-16 lg:py-20">
-   
-      <div className="mt-2 flex flex-col gap-6 sm:mt-10 sm:gap-8">
+    <section data-guide="clients" className="bg-white section-y">
+      <div className="flex flex-col gap-6 sm:gap-8">
         <MarqueeRow files={rowOne} duration="45s" />
         <MarqueeRow files={rowTwo} reverse duration="55s" />
       </div>

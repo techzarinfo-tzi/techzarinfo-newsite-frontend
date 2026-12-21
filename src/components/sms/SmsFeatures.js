@@ -44,7 +44,7 @@ export default function SmsFeatures() {
       ref={sectionRef}
       data-guide="smsFeatures"
       data-inview={inView}
-      className="cmms-act bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+      className="cmms-act bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.cmms-act .act-anim { opacity: 1 !important; transform: none !important; }`}</style>

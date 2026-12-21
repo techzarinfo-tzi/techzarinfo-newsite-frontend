@@ -54,7 +54,7 @@ export default function CryptoFeatures() {
   const [active, setActive] = useState(1);
 
   return (
-    <section data-guide="cryptoFeatures" className="bg-white px-4 pt-14 pb-12 sm:px-6 sm:pt-16 lg:px-8 lg:pt-[84px] lg:pb-16">
+    <section data-guide="cryptoFeatures" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="text-center">
         <h2 className="mx-auto max-w-[17em] text-[28px] font-medium leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
           Majestic Features We Integrate in Our Crypto Exchange Software Development

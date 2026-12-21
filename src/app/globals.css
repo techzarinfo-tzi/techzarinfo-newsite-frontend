@@ -3,6 +3,34 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  /* Site-wide section spacing: the space above and below each section's content. Two sections on
+     the same background end up 2 × this apart (96px phone, 112px tablet, 128px desktop). */
+  --section-y: 48px;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --section-y: 56px;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --section-y: 64px;
+  }
+}
+
+/* Section padding from the scale above: section-y (top and bottom), section-t, section-b */
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+@utility section-t {
+  padding-top: var(--section-y);
+}
+
+@utility section-b {
+  padding-bottom: var(--section-y);
 }
 
 @theme inline {

@@ -59,7 +59,7 @@ const BENEFITS = [
 // the page's RevealEach like the others.
 export default function ZaarBenefits() {
   return (
-    <section data-guide="zaarBenefits" aria-label="Benefits of ZAAR" className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="zaarBenefits" aria-label="Benefits of ZAAR" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <ul className="mx-auto grid max-w-[1100px] grid-cols-1 gap-5 lg:grid-cols-2 lg:gap-6">
         {BENEFITS.map(({ icon: Icon, title, points, image, flush }) => (
           <li

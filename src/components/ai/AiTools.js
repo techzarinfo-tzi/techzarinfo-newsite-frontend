@@ -51,7 +51,7 @@ export default function AiTools() {
     <section
       data-guide="aiTools"
       aria-labelledby="ai-tools-title"
-      className="relative px-4 pb-[clamp(4rem,9vw,7rem)] pt-[clamp(3rem,7vw,5.5rem)] text-white sm:px-6"
+      className="relative px-4 section-y text-white sm:px-6"
       style={{ backgroundColor: BG }}
     >
       <Reveal className="mx-auto max-w-[44rem] text-center">

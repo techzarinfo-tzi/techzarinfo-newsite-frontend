@@ -60,7 +60,7 @@ export default function  HireWhyExpert() {
     <section
       aria-labelledby="hire-why-title"
       data-guide="hireWhy"
-      className="bg-white px-4 py-16 sm:px-6 lg:px-0 lg:py-[clamp(4rem,6.5vw,6.5rem)]"
+      className="bg-white px-4 section-y sm:px-6 lg:px-0"
     >
       <div className="lg:pr-[clamp(2rem,10.35vw,11rem)] lg:pl-[clamp(2rem,10.35vw,11rem)]">
         <h2

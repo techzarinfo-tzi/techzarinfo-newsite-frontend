@@ -99,7 +99,7 @@ export default function MarketingWhyChoose() {
     <section
       ref={ref}
       data-guide="marketingWhyChoose"
-      className={`mk-why overflow-hidden bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-16 ${shown ? "is-shown" : ""}`}
+      className={`mk-why overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8 ${shown ? "is-shown" : ""}`}
     >
       <div className="mx-auto grid max-w-[1280px] items-center gap-10 lg:grid-cols-[minmax(0,44fr)_minmax(0,56fr)] lg:gap-[clamp(2rem,4vw,4rem)]">
         <div className="text-center lg:order-2 lg:pr-[clamp(0rem,3vw,3rem)] lg:text-left">

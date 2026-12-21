@@ -144,7 +144,7 @@ export default function CareersApply({ openings }) {
       id={APPLY_SECTION_ID}
       data-guide="careersApply"
       aria-labelledby={id("title")}
-      className="relative isolate scroll-mt-24 overflow-hidden bg-white px-4 pt-20 pb-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-32 lg:pb-28"
+      className="relative isolate scroll-mt-24 overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       {/* Soft lavender-blue glow behind the form, fading to white */}
       <div

@@ -18,7 +18,7 @@ export default function CrmDecodeLosses() {
       ref={sectionRef}
       data-guide="crmDecode"
       data-inview={inView}
-      className="crm-decode bg-white px-4 py-14 sm:px-6 lg:px-8 lg:pt-20 lg:pb-[90px]"
+      className="crm-decode bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.crm-decode .decode-anim { opacity: 1 !important; transform: none !important; }`}</style>

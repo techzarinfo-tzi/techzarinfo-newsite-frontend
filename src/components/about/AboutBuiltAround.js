@@ -11,7 +11,7 @@ const POINTS = ["Consultative Approach", "Enterprise Security Mindset", "Agile E
 
 export default function AboutBuiltAround() {
   return (
-    <section aria-labelledby="about-built-around" data-guide="aboutBuiltAround" className="bg-white px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+    <section aria-labelledby="about-built-around" data-guide="aboutBuiltAround" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-[69rem] grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.18fr)_minmax(0,1fr)] lg:gap-[clamp(2.5rem,4.5vw,4.5rem)]">
         <div>
           <h2

@@ -22,7 +22,7 @@ export default function EcommerceCta({
   guide = "ecommerceCta",
 }) {
   return (
-    <section data-guide={guide} className="bg-white px-4 pt-10 pb-14 sm:px-6 lg:px-8 lg:pt-16 lg:pb-20">
+    <section data-guide={guide} className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <div
         className="mx-auto max-w-[1057px] rounded-[20px] px-6 pt-14 pb-20 text-center text-white sm:px-10 lg:rounded-[26px] lg:pt-[78px] lg:pb-[110px]"
         style={{ background }}

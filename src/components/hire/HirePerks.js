@@ -35,7 +35,7 @@ export default function HirePerks() {
     <section
       aria-labelledby="hire-perks-title"
       data-guide="hirePerks"
-      className="relative isolate overflow-hidden bg-white px-4 py-16 sm:px-6 lg:py-[clamp(4rem,6vw,6rem)] lg:pr-[clamp(2rem,10.35vw,11rem)] lg:pl-[3vw]"
+      className="relative isolate overflow-hidden bg-white px-4 section-y sm:px-6 lg:pr-[clamp(2rem,10.35vw,11rem)] lg:pl-[3vw]"
     >
       {/* Soft lavender glow behind the laptop, fading to white */}
       <div

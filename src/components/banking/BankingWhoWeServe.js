@@ -230,7 +230,7 @@ export default function BankingWhoWeServe() {
         ref={sectionRef}
         data-guide="bankingWhoWeServe"
         data-guide-ref="parent"
-        className="sticky top-0 overflow-hidden bg-white px-4 pt-14 pb-14 sm:px-6 sm:pt-16 lg:pt-[clamp(56px,4.5vw,72px)] lg:pb-[clamp(56px,5vw,80px)]"
+        className="sticky top-0 overflow-hidden bg-white px-4 section-y sm:px-6"
       >
         <h2 className="text-center text-[28px] font-semibold uppercase leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[44px]">
           Who We Serve

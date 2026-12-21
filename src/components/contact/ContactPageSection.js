@@ -14,7 +14,7 @@ const UK_PHONE = { label: "UK", display: "+44-7587719203", tel: "+447587719203" 
 // The page's other office lines, listed after India and the UK
 const MORE_PHONES = [
   { label: "USA", display: "+1-7039525250", tel: "+17039525250" },
-  { label: "MY", display: "+60-146634733", tel: "+60146634733" },
+  { label: "MY", display: "+60-1137438536", tel: "+601137438536" },
   { label: "AF", display: "+230-54773555", tel: "+23054773555" },
 ];
 

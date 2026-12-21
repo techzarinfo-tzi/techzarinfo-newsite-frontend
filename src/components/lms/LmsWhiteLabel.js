@@ -143,7 +143,7 @@ function FeatureCard({ title, text, points, image, reverse, bleed }) {
 
 export default function LmsWhiteLabel() {
   return (
-    <section data-guide="lmsWhiteLabel" className="relative bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="lmsWhiteLabel" className="relative bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto max-w-[820px] text-center">
         <h2 className="text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
           White Label Learning Management System (LMS) Development

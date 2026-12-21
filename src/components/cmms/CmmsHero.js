@@ -34,7 +34,7 @@ export default function CmmsHero() {
           <p className="mx-auto mt-4 max-w-xl text-base leading-snug text-[#002461] sm:text-lg lg:mx-0 lg:max-w-[600px] lg:text-[clamp(18px,1.4vw,22px)]">
             As a top CMMS software development company, we build smart
             maintenance systems tailored to your business needs. Our CMMS
-            software solutions combine with deliver preventive maintenance, real-time asset
+            software solutions deliver preventive maintenance, real-time asset
             monitoring, automated alerts, and maintenance planning
           </p>
 

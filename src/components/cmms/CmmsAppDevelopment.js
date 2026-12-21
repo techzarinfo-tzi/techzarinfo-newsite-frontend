@@ -169,7 +169,7 @@ export function FeatureStackSection({
   cardHeightClass = "lg:h-[clamp(440px,40.8vw,502px)]",
 }) {
   return (
-    <section data-guide={guide} className="relative bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide={guide} className="relative bg-white px-4 section-y sm:px-6 lg:px-8">
       {title && (
         <div className="mx-auto mb-10 max-w-[776px] text-center lg:mb-16">
           <h2 className="mx-auto max-w-[600px] text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">

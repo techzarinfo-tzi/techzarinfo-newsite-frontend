@@ -22,7 +22,7 @@ const CARDS = [
 
 export default function AboutMissionVision() {
   return (
-    <section aria-label="Our mission and vision" data-guide="aboutMissionVision" className="bg-white px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+    <section aria-label="Our mission and vision" data-guide="aboutMissionVision" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-[69rem] grid-cols-1 gap-5 md:grid-cols-2 md:gap-[clamp(1.25rem,3.4vw,3rem)]">
         {CARDS.map(({ id, title, icon: Icon, text }) => (
           <article

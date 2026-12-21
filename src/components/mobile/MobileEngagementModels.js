@@ -32,7 +32,7 @@ const MODELS = [
 
 export default function MobileEngagementModels() {
   return (
-    <section data-guide="mobileEngagement" className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="mobileEngagement" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <ProcessMotion className="mx-auto max-w-[1230px]">
         <div className="mx-auto max-w-[800px] text-center">
           <h2 className="text-[28px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">

@@ -104,7 +104,7 @@ function Column({ order }) {
 
 export default function Testimonials() {
   return (
-    <section data-guide="testimonials" className="bg-white py-14 sm:py-16 lg:py-20">
+    <section data-guide="testimonials" className="bg-white section-y">
       <div className="mx-auto w-full max-w-[1100px] px-4 sm:px-6 lg:px-8">
         {/* Default heading, or the current page's own (TestimonialsHeading.js) */}
         <TestimonialsHeading />

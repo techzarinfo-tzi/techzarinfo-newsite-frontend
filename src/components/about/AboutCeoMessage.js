@@ -37,7 +37,7 @@ export default function AboutCeoMessage() {
   }, []);
 
   return (
-    <section aria-labelledby="about-ceo" data-guide="aboutCeo" className="bg-white px-4 pb-20 sm:px-6 lg:px-8 lg:pb-28">
+    <section aria-labelledby="about-ceo" data-guide="aboutCeo" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <div className="mx-auto grid max-w-[69rem] grid-cols-1 gap-10 lg:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] lg:gap-[clamp(3rem,8vw,7.5rem)]">
         <figure className="mx-auto w-full max-w-[26rem] lg:mx-0 lg:max-w-none">
           <div className="overflow-hidden rounded-2xl shadow-[0_24px_60px_-28px_rgba(0,36,97,0.35)]">

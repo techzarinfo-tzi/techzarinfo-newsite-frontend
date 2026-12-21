@@ -313,7 +313,7 @@ export default function CryptoAiIntegrations() {
   const node = (deg, r) => [STAGE.cx + Math.cos((deg * Math.PI) / 180) * r, STAGE.cy + Math.sin((deg * Math.PI) / 180) * r];
 
   return (
-    <section ref={sectionRef} data-guide="cryptoAi" className="overflow-x-clip bg-white px-4 py-14 sm:px-6 lg:px-8 lg:pt-[72px] lg:pb-20">
+    <section ref={sectionRef} data-guide="cryptoAi" className="overflow-x-clip bg-white px-4 section-y sm:px-6 lg:px-8">
       <h2 className="mx-auto max-w-[16em] text-center text-[28px] font-medium leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]">
         Powerful AI Integrations for Your Crypto Exchange Software Development
       </h2>

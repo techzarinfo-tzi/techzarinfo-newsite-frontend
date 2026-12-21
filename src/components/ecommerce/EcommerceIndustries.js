@@ -28,7 +28,7 @@ export default function EcommerceIndustries({
   titleWidth = "lg:max-w-[560px]",
 }) {
   return (
-    <section data-guide={guide} className="bg-white px-4 pt-14 pb-14 sm:px-6 lg:px-8 lg:pt-12 lg:pb-16">
+    <section data-guide={guide} className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <h2 className={`mx-auto max-w-[460px] text-center text-[28px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[42px] ${titleWidth}`}>
         {title}
       </h2>

@@ -85,7 +85,7 @@ export default function MarketingOffers() {
   const shown = useRevealed(ref);
 
   return (
-    <section data-guide="marketingOffers" className="bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide="marketingOffers" className="bg-white px-4 section-y sm:px-6 lg:px-8">
       <noscript>
         <style>{`.crypto-ind-card { opacity: 1 !important; transform: none !important; }`}</style>
       </noscript>

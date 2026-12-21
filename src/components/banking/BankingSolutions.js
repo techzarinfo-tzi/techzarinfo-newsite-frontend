@@ -74,7 +74,7 @@ export default function BankingSolutions() {
     <section
       ref={sectionRef}
       data-guide="bankingSolutions"
-      className="bank-offer relative px-4 pt-14 pb-16 sm:px-6 md:pt-16 lg:pt-[clamp(48px,4vw,64px)] lg:pr-[clamp(2rem,2.5vw,3rem)] lg:pb-[calc(clamp(64px,6vw,96px)+68px)] lg:pl-[clamp(2rem,2.6vw,3rem)]"
+      className="bank-offer relative px-4 section-t pb-16 sm:px-6 lg:pr-[clamp(2rem,2.5vw,3rem)] lg:pb-[calc(clamp(64px,6vw,96px)+68px)] lg:pl-[clamp(2rem,2.6vw,3rem)]"
       style={{
         background:
           "linear-gradient(180deg, #1b56a8 0%, #2f69b6 18%, #5f8ecb 40%, #92b2db 62%, #c3d5ec 82%, #eef3fa 94%, #ffffff 100%)",

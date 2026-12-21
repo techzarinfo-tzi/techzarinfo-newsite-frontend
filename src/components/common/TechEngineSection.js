@@ -33,7 +33,7 @@ export default function TechEngineSection({
   const size = tileSize ?? `clamp(30px, calc((100vw - 2rem) / ${(n * 1.05 + 0.2).toFixed(2)}), 84px)`;
 
   return (
-    <section data-guide={guide} className="bg-white px-4 pt-14 pb-16 text-center sm:px-6 sm:pt-16 sm:pb-20 lg:px-8 lg:pt-[88px] lg:pb-[164px]">
+    <section data-guide={guide} className="bg-white px-4 section-y text-center sm:px-6 lg:px-8">
       <h2 className={`mx-auto ${titleWidth} text-[32px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[40px]`}>
         {title}
       </h2>

@@ -108,7 +108,7 @@ export default function CrmFeatures() {
   useScrollScale(artRef, layerRefs);
 
   return (
-    <section data-guide="crmFeatures" className="overflow-hidden bg-white px-4 pt-14 pb-12 sm:px-6 lg:px-8 lg:pt-[90px] lg:pb-11">
+    <section data-guide="crmFeatures" className="overflow-hidden bg-white px-4 section-y sm:px-6 lg:px-8">
       <h2 className="mx-auto max-w-[14em] text-center text-[28px] font-semibold leading-[1.2] text-balance text-[#002461] sm:text-[34px] md:max-w-[19em] lg:text-[42px]">
         Powerful Features of Our Custom CRM Software Development Solutions
       </h2>

@@ -311,7 +311,7 @@ export default function CryptoServices() {
         aria-labelledby="crypto-services-title"
         data-guide="cryptoServices"
         data-guide-ref="parent"
-        className="sticky top-0 bg-white py-12 sm:py-14 lg:py-16"
+        className="sticky top-0 bg-white section-y"
       >
         <div className="px-4 text-center sm:px-6 lg:px-8">
           <h2

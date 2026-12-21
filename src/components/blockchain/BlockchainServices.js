@@ -86,7 +86,7 @@ function CubeIcon() {
 
 export default function BlockchainServices() {
   return (
-    <section data-guide="bcServices" className="relative overflow-hidden bg-white pt-8 sm:pt-10 lg:pt-10">
+    <section data-guide="bcServices" className="relative overflow-hidden bg-white section-t">
       <div className="px-4 text-center sm:px-6">
         <h2 className="mx-auto max-w-[540px] text-[32px] font-semibold leading-[1.25] tracking-tight text-[#002461] sm:text-[34px] lg:text-[40px]">
           Our Prestigious Blockchain Development Services

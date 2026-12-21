@@ -1,0 +1,355 @@
+/* Fleet "Features" laptop: the 3D road map warped onto the laptop screen and the rebuilt stat
+   cards (FleetMapLaptop.js). The plane's tilt (--tilt, --turn) is undone on the trucks and the pin
+   (.fm-bill) so they stand up facing the viewer. */
+
+.fm-laptop {
+  container-type: inline-size;
+  --tilt: 52deg;
+  --turn: -12deg;
+  --zoom: 0.6;
+}
+
+/* The flat box the scene is drawn in; JS warps it onto the screen. The rim is the screen panel's
+   colour, covering the artwork's map edge. */
+.fm-screen {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  border-radius: 16px;
+  background: #eff3fb;
+}
+
+.fm-view {
+  position: absolute;
+  inset: 6px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #d8e2f3;
+  perspective: 1000px;
+  perspective-origin: 50% 0%;
+  animation: fm-camera 10s ease-in-out infinite alternate;
+}
+
+/* Haze toward the horizon */
+.fm-view::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 20%;
+  background: linear-gradient(180deg, #eef3fb 0%, rgb(238 243 251 / 0) 100%);
+  pointer-events: none;
+}
+
+.fm-plane {
+  position: absolute;
+  left: calc(50% - 600px);
+  top: calc(50% - 510px);
+  width: 1200px;
+  height: 1100px;
+  transform-style: preserve-3d;
+  /* Scaled down to pull the camera back over more of the city */
+  transform: rotateX(var(--tilt)) rotateZ(var(--turn)) scale3d(var(--zoom), var(--zoom), var(--zoom));
+}
+
+/* Drawn from -600 to 1800 (x) and -600 to 1700 (y) in plane coordinates */
+.fm-ground {
+  position: absolute;
+  left: -600px;
+  top: -600px;
+  width: 2400px;
+  height: 2300px;
+}
+
+/* Buildings: a box of five faces standing --h tall on the plane */
+.fm-bld {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.fm-bld > span {
+  position: absolute;
+  display: block;
+}
+.fm-bld-top {
+  inset: 0;
+  transform: translateZ(var(--h));
+  background: linear-gradient(135deg, #ffffff 0%, #eef3fd 100%);
+  outline: 1px solid #c7d5ef;
+}
+.fm-bld-s {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: var(--h);
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: linear-gradient(0deg, #b7c8e8 0%, #cbd8f1 100%);
+}
+.fm-bld-n {
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: var(--h);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+  background: #b3c4e6;
+}
+.fm-bld-w {
+  top: 0;
+  right: 100%;
+  width: var(--h);
+  height: 100%;
+  transform-origin: right;
+  transform: rotateY(90deg);
+  background: #c0cfec;
+}
+.fm-bld-e {
+  top: 0;
+  left: 100%;
+  width: var(--h);
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #dbe5f7 0%, #c9d7f0 100%);
+}
+
+/* Undo the plane's tilt, standing the element up from its bottom centre */
+.fm-bill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  transform: rotateZ(calc(-1 * var(--turn))) rotateX(calc(-1 * var(--tilt)));
+}
+
+.fm-truck {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 104px;
+  height: 104px;
+  transform-style: preserve-3d;
+  offset-rotate: 0deg;
+  offset-anchor: 50% 100%;
+  offset-distance: var(--at);
+  animation: fm-drive 14s linear var(--delay) infinite;
+}
+/* The fade is on the badge: opacity on .fm-truck would flatten its 3D billboard */
+.fm-truck-badge {
+  display: flex;
+  width: 96px;
+  height: 96px;
+  animation: fm-fade 14s linear var(--delay) infinite;
+  align-items: center;
+  justify-content: center;
+  border: 6px solid #fff;
+  border-radius: 50%;
+  background: #0b1530;
+  color: #fff;
+  box-shadow: 0 10px 18px -6px rgb(11 21 48 / 0.55);
+}
+.fm-truck-badge svg {
+  width: 44px;
+  height: 44px;
+}
+
+.fm-pin {
+  position: absolute;
+  width: 96px;
+  height: 130px;
+  margin: -130px 0 0 -48px;
+  transform-style: preserve-3d;
+}
+.fm-pin-icon {
+  width: 96px;
+  height: 130px;
+  filter: drop-shadow(0 8px 10px rgb(21 89 224 / 0.45));
+  animation: fm-bounce 1.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+
+.fm-flow {
+  animation: fm-flow 1.1s linear infinite;
+}
+.fm-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fm-ring 2.2s ease-out infinite;
+}
+
+/* Stat cards, sized from the image width (cqw) to match the artwork. Like the map they are 3D: the
+   card body is tilted in perspective toward the laptop (--rx, --ry), has a thickness (two layers
+   behind it, ::before and ::after) and floats gently. It is drawn slightly larger than the
+   artwork's own flat card (--grow) so that card stays hidden under it while it tilts and floats. */
+.fm-card {
+  position: absolute;
+  perspective: 55cqw;
+  --grow: 1.14;
+}
+.fm-card--left {
+  --rx: 10deg;
+  --ry: 26deg;
+  perspective-origin: 80% 30%;
+}
+.fm-card--right {
+  --rx: 10deg;
+  --ry: -26deg;
+  perspective-origin: 20% 30%;
+}
+.fm-card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 2.1cqw;
+  padding-left: 2.5cqw;
+  border-radius: 1.7cqw;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 45%, #eef4ff 100%);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9);
+  color: #0d1530;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--grow));
+  animation: fm-card-float 5s ease-in-out infinite alternate;
+}
+.fm-card--right .fm-card-body {
+  animation-delay: -2.5s;
+}
+/* Thickness: six layers stacked behind the face (.fm-card-depth, --i = 1..6), darkening toward
+   the back, read as a solid edge; the last one carries the drop shadow */
+.fm-card-depth {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: color-mix(in srgb, #d6e3f8, #9fb6e2 calc(var(--i) * 16%));
+  transform: translateZ(calc(var(--i) * -0.36cqw));
+  pointer-events: none;
+}
+.fm-card-depth:last-child {
+  box-shadow:
+    0 2.6cqw 4.4cqw -1.2cqw rgb(13 31 77 / 0.38),
+    0 0.8cqw 1.4cqw -0.4cqw rgb(21 89 224 / 0.22);
+}
+/* The icons and text sit just above the face, so they rise a little off the card */
+.fm-card-body > :not(.fm-card-depth) {
+  transform: translateZ(0.5cqw);
+}
+.fm-card-label {
+  font-size: 2.3cqw;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.fm-card-value {
+  display: flex;
+  align-items: center;
+  color: #139a22;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.fm-card-check {
+  display: flex;
+  width: 6.6cqw;
+  height: 6.6cqw;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 0.55cqw solid #139a22;
+  border-radius: 50%;
+  color: #139a22;
+}
+.fm-card-check svg {
+  width: 3.6cqw;
+  height: 3.6cqw;
+}
+.fm-card-check + span .fm-card-value {
+  margin-top: 0.4cqw;
+  font-size: 6.4cqw;
+}
+.fm-card-bars {
+  width: 6cqw;
+  height: 6cqw;
+  flex-shrink: 0;
+}
+.fm-card-bars + span .fm-card-value {
+  margin-top: 0.6cqw;
+  font-size: 4.6cqw;
+}
+.fm-card-arrow {
+  width: 3.6cqw;
+  height: 3.6cqw;
+  margin-right: 0.3cqw;
+}
+
+@keyframes fm-card-float {
+  from {
+    transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--grow)) translateZ(0);
+  }
+  to {
+    transform: rotateX(calc(var(--rx) - 3deg)) rotateY(calc(var(--ry) * 0.75)) scale(var(--grow)) translateZ(1cqw);
+  }
+}
+@keyframes fm-camera {
+  from {
+    perspective-origin: 36% 0%;
+  }
+  to {
+    perspective-origin: 64% 0%;
+  }
+}
+@keyframes fm-drive {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes fm-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6%,
+  90% {
+    opacity: 1;
+  }
+}
+@keyframes fm-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+@keyframes fm-flow {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+@keyframes fm-ring {
+  from {
+    transform: scale(0.4);
+    opacity: 0.45;
+  }
+  to {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fm-view,
+  .fm-truck,
+  .fm-truck-badge,
+  .fm-card-body,
+  .fm-pin-icon,
+  .fm-flow,
+  .fm-ring {
+    animation: none;
+  }
+}

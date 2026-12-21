@@ -16,7 +16,7 @@ export default function Faq({ title = "FAQ", description, items, className = "",
   const baseId = useId();
 
   return (
-    <section className={`bg-white px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-[100px] ${className}`}>
+    <section className={`bg-white px-4 section-y sm:px-6 lg:px-8 ${className}`}>
       <h2 className={`mx-auto ${titleWidth} text-center text-[26px] font-semibold leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]`}>
         {title}
       </h2>

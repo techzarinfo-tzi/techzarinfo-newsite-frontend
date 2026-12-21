@@ -74,7 +74,7 @@ export default function LmsWhichFits() {
       ref={sectionRef}
       data-guide="lmsWhichFits"
       data-inview={inView}
-      className="lms-fit bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20"
+      className="lms-fit bg-white px-4 section-y sm:px-6 lg:px-8"
     >
       <noscript>
         <style>{`.lms-fit .fit-anim { opacity: 1 !important; transform: none !important; }`}</style>

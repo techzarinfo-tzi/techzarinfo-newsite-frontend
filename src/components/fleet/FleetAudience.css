@@ -1,0 +1,97 @@
+/* "Who we build for" coverflow (FleetAudience.js). Everything is sized in design px times --u, so
+   the whole fan scales with the screen; phones get a larger --u so the middle card stays readable
+   (the side cards then peek in from the edges). Each card's slot comes from JS as --x (centre
+   offset, design px) and --s (scale); --drag is the live drag distance, which the cards follow. */
+
+.fa {
+  --u: clamp(0.6px, calc(100vw / 1360), 1px);
+}
+@media (max-width: 639px) {
+  .fa {
+    --u: 0.82px;
+  }
+}
+
+.fa-stage {
+  height: calc(var(--u) * 400);
+  max-width: 1440px;
+}
+
+.fa-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--u) * 300);
+  height: calc(var(--u) * 390);
+  margin: calc(var(--u) * -195) 0 0 calc(var(--u) * -150);
+  overflow: hidden;
+  border: 1.5px solid rgb(255 255 255 / 0.85);
+  border-radius: calc(var(--u) * 14);
+  background: #c9d6ec;
+  box-shadow: 0 calc(var(--u) * 18) calc(var(--u) * 40) calc(var(--u) * -16) rgb(0 36 97 / 0.45);
+  transform: translateX(calc(var(--x) * var(--u) + var(--drag) * 0.4)) scale(var(--s));
+  filter: brightness(0.9) saturate(0.95);
+  transition:
+    transform 0.7s cubic-bezier(0.22, 0.8, 0.24, 1),
+    filter 0.7s ease,
+    opacity 0.45s ease;
+}
+.fa-card.is-active {
+  filter: none;
+}
+/* Follow the finger with no lag while dragging */
+.fa-card.is-dragging {
+  transition:
+    filter 0.7s ease,
+    opacity 0.45s ease;
+}
+/* Wrapping to the other end: jump there unseen, then fade in */
+.fa-card.is-hop {
+  opacity: 0;
+  transition: none;
+}
+
+.fa-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgb(6 16 42 / 0.88) 0%, rgb(6 16 42 / 0.5) 32%, rgb(6 16 42 / 0) 58%);
+}
+
+.fa-copy {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 calc(var(--u) * 18) calc(var(--u) * 20);
+  color: #fff;
+}
+.fa-icon {
+  display: flex;
+  width: calc(var(--u) * 34);
+  height: calc(var(--u) * 34);
+  align-items: center;
+  justify-content: center;
+  border-radius: calc(var(--u) * 7);
+  background: #fff;
+  color: #1559e0;
+}
+.fa-icon svg {
+  width: calc(var(--u) * 18);
+  height: calc(var(--u) * 18);
+}
+.fa-title {
+  margin-top: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 23);
+  font-weight: 500;
+  line-height: 1.15;
+}
+.fa-text {
+  margin-top: calc(var(--u) * 8);
+  font-size: max(11px, calc(var(--u) * 13));
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.85);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fa-card {
+    transition-duration: 0.01s;
+  }
+}

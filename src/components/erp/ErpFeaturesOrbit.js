@@ -144,7 +144,7 @@ export function FeaturesOrbit({ guide, title, features }) {
   }, [features]);
 
   return (
-    <section data-guide={guide}className="overflow-x-clip bg-white px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+    <section data-guide={guide} className="section-y overflow-x-clip bg-white px-4 sm:px-6 lg:px-8">
       {/* data-guide-busy: the pills keep circling, so the AI guide never parks over the stage */}
       <div
         ref={stageRef}

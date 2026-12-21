@@ -7,7 +7,7 @@ import Image from "next/image";
 // Photo: public/about/about-hero.webp.png (1097 x 498); next/image serves it as AVIF/WebP.
 export default function AboutHero() {
   return (
-    <section id="about" data-guide="aboutHero" className="relative overflow-hidden bg-white px-4 pt-28 pb-16 sm:px-6 sm:pt-32 lg:px-8 lg:pt-[clamp(8.5rem,13vw,12.5rem)] lg:pb-24">
+    <section id="about" data-guide="aboutHero" className="relative overflow-hidden bg-white px-4 section-b pt-28 sm:px-6 sm:pt-32 lg:px-8 lg:pt-[clamp(8.5rem,13vw,12.5rem)]">
       {/* Sky-blue wash: brighter haze up top, softening to white by the photo's lower edge */}
       <div
         aria-hidden="true"
