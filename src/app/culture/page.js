@@ -1,5 +1,5 @@
 import CultureGallery from "@/components/culture/CultureGallery";
-import { getCulturePhotos } from "@/lib/culture";
+import { getCultureAlbums } from "@/lib/culture";
 import { withSeo } from "@/lib/seo";
 
 const path = "/culture";
@@ -20,15 +20,20 @@ export const metadata = withSeo({
   },
 });
 
-// Photos are published from the admin panel (Culture Photos); the page re-reads them every minute.
+// The site's own photos (public/culture) and those published from the admin panel (Culture
+// Photos), grouped into albums, one heading and gallery each (lib/culture.js). Re-read every minute.
 export const revalidate = 60;
 
 export default async function CulturePage() {
-  const photos = await getCulturePhotos();
+  const albums = await getCultureAlbums();
   return (
     <>
       <h1 className="sr-only">Life at Techzarinfo</h1>
-      <CultureGallery photos={photos} />
+      {albums.length ? (
+        albums.map((album) => <CultureGallery key={album.title} title={album.title} photos={album.photos} />)
+      ) : (
+        <CultureGallery photos={[]} />
+      )}
     </>
   );
 }

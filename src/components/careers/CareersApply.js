@@ -13,10 +13,6 @@ const MAX_MB = 10;
 const RESUME_EXTENSIONS = [".pdf", ".doc", ".docx"];
 const ACCEPT = ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
-// "General application" for someone not applying to a listed opening
-const GENERAL = "general";
-const GENERAL_LABEL = "General Application";
-
 const defaultCountry = { code: "IN", name: "India", dial: "+91" };
 
 const fieldClass =
@@ -103,13 +99,18 @@ export default function CareersApply({ openings }) {
     }
 
     const form = new FormData(e.currentTarget);
+    // Every application is for one of the listed openings
     const opening = openings.find((o) => o.id === position);
+    if (!opening) {
+      setError("Please select the position you're applying for.");
+      return;
+    }
     const body = new FormData();
     body.append("fullName", String(form.get("fullName")).trim());
     body.append("email", String(form.get("email")).trim());
     body.append("phone", `${country.dial} ${String(form.get("phone")).replace(/[^\d]/g, "")}`);
-    body.append("position", opening ? opening.title : GENERAL_LABEL);
-    if (opening) body.append("careerId", opening.id);
+    body.append("position", opening.title);
+    body.append("careerId", opening.id);
     body.append("resume", resume);
 
     setSending(true);
@@ -132,8 +133,9 @@ export default function CareersApply({ openings }) {
     }
   };
 
-  // The dropdowns are the site's glass select (the Contact form's), fed these option objects
-  const positionOptions = [...openings, { id: GENERAL, title: GENERAL_LABEL }];
+  // The dropdowns are the site's glass select (the Contact form's), fed these option objects: the
+  // positions are the openings posted in the admin panel
+  const positionOptions = openings;
   const selectedPosition = positionOptions.find((o) => o.id === position) ?? null;
   // The country list carries each flag; until it loads, India is shown without one
   const selectedCountry = countries.find((c) => c.code === country.code) ?? country;

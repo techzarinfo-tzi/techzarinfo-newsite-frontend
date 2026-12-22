@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { createCrestRenderer } from "@/components/culture/crestRenderer";
 
 // The Culture page's photo gallery: a pinned stage where the photos rise in slanted columns and,
@@ -16,9 +16,14 @@ import { createCrestRenderer } from "@/components/culture/crestRenderer";
 // and readable by screen readers). That grid is what you see without WebGL, with reduced motion,
 // or before the script runs; once the stage is live the grid is visually hidden but kept for
 // assistive tech.
+//
+// title (optional): the album's heading. While the stage is live it stays pinned at the top of
+// the screen as the album's photos rise; in the plain grid it sits above the photos. The Culture
+// page renders one gallery per album (app/culture/page.js).
 const BACKGROUND = "#e9ecf1";
 
-export default function CultureGallery({ photos }) {
+export default function CultureGallery({ photos, title }) {
+  const headingId = useId();
   const trackRef = useRef(null);
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
@@ -61,25 +66,45 @@ export default function CultureGallery({ photos }) {
     );
   }
 
+  const count = `${photos.length} ${photos.length === 1 ? "photo" : "photos"}`;
+  const heading = title && (
+    <h2 id={headingId} className="text-[26px] font-semibold leading-tight tracking-tight text-[#002461] sm:text-[32px] lg:text-[36px]">
+      {title}
+      <span className="mt-1 block text-[13px] font-medium tracking-normal text-[#5b6472] sm:text-[14px]">{count}</span>
+    </h2>
+  );
+
   return (
     <section
       ref={trackRef}
-      aria-label="Photos from life at Techzarinfo"
+      aria-label={title ? undefined : "Photos from life at Techzarinfo"}
+      aria-labelledby={title ? headingId : undefined}
       data-guide="culturePhotos"
       className="relative"
       style={{ background: BACKGROUND }}
     >
-      {/* The WebGL stage, pinned while the photos rise through it */}
-      <div ref={stageRef} className={live ? "sticky top-0 h-svh overflow-hidden" : "hidden"} aria-hidden="true">
-        <canvas ref={canvasRef} className="block h-full w-full" />
+      {/* The WebGL stage, pinned while the photos rise through it, with the album title pinned on top */}
+      <div ref={stageRef} className={live ? "sticky top-0 h-svh overflow-hidden" : "hidden"}>
+        <canvas ref={canvasRef} className="block h-full w-full" aria-hidden="true" />
+        {live && heading && (
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 px-6 pt-[96px] pb-10 text-center sm:pt-[112px]"
+            style={{ background: `linear-gradient(180deg, ${BACKGROUND} 55%, rgb(233 236 241 / 0))` }}
+          >
+            {heading}
+          </div>
+        )}
       </div>
+
+      {/* Without the stage, the album title sits above its photos */}
+      {!live && heading && <div className="px-6 pt-24 pb-2 text-center sm:pt-28">{heading}</div>}
 
       {/* The photos as a plain grid: the fallback view, and the accessible copy once the stage is live */}
       <ul
         className={
           live
             ? "sr-only"
-            : "mx-auto max-w-[1200px] columns-1 gap-6 px-6 pt-28 pb-20 sm:columns-2 sm:px-8 lg:columns-3 lg:gap-8 lg:pt-36"
+            : `mx-auto max-w-[1200px] columns-1 gap-6 px-6 pb-20 sm:columns-2 sm:px-8 lg:columns-3 lg:gap-8 ${title ? "pt-8" : "pt-28 lg:pt-36"}`
         }
       >
         {photos.map((photo) => (
