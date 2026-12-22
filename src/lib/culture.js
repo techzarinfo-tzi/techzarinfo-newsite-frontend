@@ -30,15 +30,22 @@ const SITE_ALBUMS = [
     sort: "awards",
   },
   { title: "Office Inauguration", folders: ["Office-Inauguration"] },
-  { title: "Pongal Celebration 2022", folders: ["Pongal-Celebration-2022"] },
-  { title: "New Year Celebration 2022", folders: ["New-Year-Celebration-2022"] },
+  // Festivals under one heading (admin photos titled "… Celebration …" join it too, see albumKey)
+  { title: "Festival Celebration", folders: ["Pongal-Celebration-2022", "New-Year-Celebration-2022"] },
   { title: "Birthday Celebrations", folders: ["Birthday-Celebrations"] },
   { title: "When TZI Team Gathers Out", folders: ["When-TZI-Team-Gathers-Out"] },
 ];
 
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const naturally = new Intl.Collator("en", { numeric: true, sensitivity: "base" }).compare;
-const albumKey = (title) => title.trim().toLowerCase().replace(/\s+/g, " ");
+// The heading a title goes under: case and spacing ignored; birthdays ("Birthday Celebration")
+// go under Birthday Celebrations, and any other celebration ("Pongal Celebration 2022", "Diwali")
+// under Festival Celebration
+const albumKey = (title) => {
+  const key = title.trim().toLowerCase().replace(/\s+/g, " ");
+  if (/\bbirthday/.test(key)) return "birthday celebrations";
+  return /\bcelebrat/.test(key) ? "festival celebration" : key;
+};
 
 // "Employee-of-the-month-awards" -> "Employee of the month awards"
 const titleFromFolder = (folder) => {
@@ -161,11 +168,13 @@ async function getSiteAlbums() {
     const files = [];
     for (const folder of def.folders) {
       if (!folders.includes(folder)) continue;
-      for (const name of await listImages(path.join(CULTURE_DIR, folder))) files.push({ name, rel: `${folder}/${name}` });
+      // Folder by folder, in the order listed (an album made of several folders keeps them together)
+      const names = (await listImages(path.join(CULTURE_DIR, folder))).sort(naturally);
+      for (const name of names) files.push({ name, rel: `${folder}/${name}` });
     }
     for (const name of def.files || []) if (looseFiles.includes(name)) files.push({ name, rel: name });
     if (!files.length) continue;
-    files.sort(def.sort === "awards" ? (a, b) => awardRank(b.name) - awardRank(a.name) : (a, b) => naturally(a.name, b.name));
+    if (def.sort === "awards") files.sort((a, b) => awardRank(b.name) - awardRank(a.name));
     const alts = altsFor(
       files.map((f) => f.name),
       def.title
