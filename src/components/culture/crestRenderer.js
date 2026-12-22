@@ -13,7 +13,13 @@
 // stage is pinned and the scroll offset (smoothed for inertia) moves the stream up. Fast scrolling
 // raises the arch a little ("swell"), settling back as the scroll slows.
 //
+// Photos load through the Next.js image optimiser at about the width they are drawn (lib/imageUrl.js),
+// once the layout is known. Photos whose size the server sent are placed straight away and fade in
+// as each arrives; the layout only waits (briefly) for photos of unknown size.
+//
 // Returns null when WebGL isn't available, so the caller keeps its plain grid.
+import { optimisedUrl, pickWidth } from "@/lib/imageUrl";
+
 
 // Look and layout (the reference design's values)
 const SLANT = (8 * Math.PI) / 180; // the stream leans left as it rises
@@ -263,8 +269,12 @@ export function createCrestRenderer({ canvas, track, stage, photos, background }
   let raf = 0;
   let lastTime = 0;
 
-  // Photos: their textures load independently; each fades in once ready
-  const items = photos.map((photo) => ({ photo, aspect: DEFAULT_ASPECT, tex: null, loaded: 0, ready: false, img: null }));
+  // Photos: their textures load independently; each fades in once ready. A photo whose size is
+  // known (from the server) has its shape from the start.
+  const items = photos.map((photo) => {
+    const known = photo.width > 0 && photo.height > 0;
+    return { photo, known, aspect: known ? photo.width / photo.height : DEFAULT_ASPECT, tex: null, loaded: 0, ready: false, img: null };
+  });
 
   const uploadTexture = (item) => {
     const img = item.img;
@@ -297,22 +307,33 @@ export function createCrestRenderer({ canvas, track, stage, photos, background }
     item.ready = true;
   };
 
-  const loads = items.map(
-    (item) =>
-      new Promise((resolve) => {
-        const img = new Image();
-        img.crossOrigin = "anonymous";
-        img.decoding = "async";
-        img.onload = () => {
-          if (destroyed) return resolve();
-          item.img = img;
-          item.aspect = img.naturalWidth / img.naturalHeight || DEFAULT_ASPECT;
-          resolve();
-        };
-        img.onerror = () => resolve();
-        img.src = item.photo.src;
-      })
-  );
+  // Loads every photo at about the width it is drawn (the lift enlarges it a little, hence 1.5x),
+  // through the image optimiser; if that fails, the original file is tried once
+  const loadAll = () => {
+    const want = (layout.imageW || 600) * Math.min(MAX_DPR, window.devicePixelRatio || 1) * 1.5;
+    const width = pickWidth(want);
+    return items.map(
+      (item) =>
+        new Promise((resolve) => {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.decoding = "async";
+          let fellBack = false;
+          img.onload = () => {
+            if (destroyed) return resolve();
+            item.img = img;
+            if (!item.known) item.aspect = img.naturalWidth / img.naturalHeight || DEFAULT_ASPECT;
+            resolve();
+          };
+          img.onerror = () => {
+            if (fellBack || destroyed) return resolve();
+            fellBack = true;
+            img.src = item.photo.src;
+          };
+          img.src = optimisedUrl(item.photo.src, width);
+        })
+    );
+  };
 
   // Masonry in columns, in stream coordinates (x from the centre, y downwards from the stream top)
   const buildLayout = () => {
@@ -474,8 +495,11 @@ export function createCrestRenderer({ canvas, track, stage, photos, background }
   readScroll();
   current = target;
   kick();
+  // The layout is known now, so load each photo at the size it is drawn
+  const loads = loadAll();
 
-  // Once every photo has loaded (or after a short wait), lay out with their real shapes
+  // Once the photos of unknown size have loaded (or after a short wait), lay out with their real
+  // shapes; when every size is known, that's straight away
   let settled = false;
   const settle = () => {
     if (settled || destroyed) return;
@@ -484,8 +508,8 @@ export function createCrestRenderer({ canvas, track, stage, photos, background }
     for (const item of items) if (item.img && !item.ready) uploadTexture(item);
     kick();
   };
-  Promise.allSettled(loads).then(settle);
-  const settleTimer = setTimeout(settle, 2500);
+  Promise.allSettled(loads.filter((_, i) => !items[i].known)).then(settle);
+  const settleTimer = setTimeout(settle, 1500);
   // Photos that arrive after the layout was fixed still get their texture (cover-cropped)
   loads.forEach((p, i) =>
     p.then(() => {

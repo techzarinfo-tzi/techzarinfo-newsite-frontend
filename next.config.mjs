@@ -3,6 +3,16 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// The backend's uploads folder (NEXT_PUBLIC_API_URL, as the site uses it), for the image optimiser
+const apiUploads = (() => {
+  try {
+    const { origin } = new URL(process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000");
+    return new URL(`${origin}/uploads/**`);
+  } catch {
+    return null;
+  }
+})();
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -13,6 +23,10 @@ const nextConfig = {
   allowedDevOrigins: ["192.168.*.*"],
   images: {
     formats: ["image/avif", "image/webp"],
+    // The backend's uploads (e.g. Culture photos) can be optimised too. Local addresses (the
+    // backend at localhost in development) are only allowed while running `next dev`.
+    remotePatterns: apiUploads ? [apiUploads] : [],
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === "development",
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },

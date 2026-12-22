@@ -90,8 +90,51 @@ const listImages = async (dir) => {
   }
 };
 
-// Site photos are served through the Next.js image optimiser (a few are several MB as uploaded)
-const optimised = (publicPath) => `/_next/image?url=${encodeURIComponent(publicPath)}&w=1200&q=75`;
+// Photo sizes, so the gallery can lay out every photo straight away instead of waiting for them all
+// to download. Read with sharp (installed with Next.js for image optimisation); without it the
+// sizes are just unknown and the gallery measures the photos as they load. Remembered per file
+// (site photos: until the file changes; uploads never change).
+const sizeCache = new Map();
+let sharpModule;
+const loadSharp = async () => {
+  if (sharpModule === undefined) sharpModule = await import("sharp").then((m) => m.default ?? m).catch(() => null);
+  return sharpModule;
+};
+// EXIF orientations 5-8 are rotated a quarter turn: the shown width is the stored height
+const sizeOf = ({ width, height, orientation }) =>
+  width && height ? (orientation >= 5 ? { width: height, height: width } : { width, height }) : null;
+
+async function siteImageSize(file) {
+  try {
+    const { mtimeMs } = await fs.stat(file);
+    const key = `${file}:${mtimeMs}`;
+    if (!sizeCache.has(key)) {
+      const sharp = await loadSharp();
+      sizeCache.set(key, sharp ? sizeOf(await sharp(file).metadata()) : null);
+    }
+    return sizeCache.get(key);
+  } catch {
+    return null;
+  }
+}
+
+// Uploads are only fetched far enough to read the header (the first 256 KB)
+async function remoteImageSize(url) {
+  if (sizeCache.has(url)) return sizeCache.get(url);
+  let size = null;
+  try {
+    const sharp = await loadSharp();
+    if (sharp) {
+      const res = await fetch(url, { headers: { Range: "bytes=0-262143" }, signal: AbortSignal.timeout(4000), cache: "no-store" });
+      if (res.ok) size = sizeOf(await sharp(Buffer.from(await res.arrayBuffer())).metadata());
+    }
+  } catch {
+    size = null;
+  }
+  // Failures aren't remembered, so they're retried on the next page build
+  if (size) sizeCache.set(url, size);
+  return size;
+}
 
 async function getSiteAlbums() {
   let entries = [];
@@ -127,9 +170,10 @@ async function getSiteAlbums() {
       files.map((f) => f.name),
       def.title
     );
+    const sizes = await Promise.all(files.map((f) => siteImageSize(path.join(CULTURE_DIR, f.rel))));
     albums.push({
       title: def.title,
-      photos: files.map((f, i) => ({ id: `site:${f.rel}`, title: alts[i], src: optimised(`/culture/${f.rel}`) })),
+      photos: files.map((f, i) => ({ id: `site:${f.rel}`, title: alts[i], src: `/culture/${f.rel}`, ...sizes[i] })),
     });
   }
 
@@ -142,8 +186,8 @@ async function getAdminPhotos() {
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data)) return [];
-    // Already newest first
-    return data
+    // Already newest first. Untitled photos aren't shown, so their sizes aren't needed.
+    const photos = data
       .filter((photo) => photo?.image)
       .map((photo) => ({
         id: photo._id,
@@ -151,14 +195,18 @@ async function getAdminPhotos() {
         album: typeof photo.album === "string" ? photo.album.trim() : "",
         src: `${apiUrl}/uploads/${encodeURIComponent(photo.image)}`,
       }));
+    const sizes = await Promise.all(photos.map((p) => (p.album ? remoteImageSize(p.src) : null)));
+    return photos.map((p, i) => ({ ...p, ...sizes[i] }));
   } catch {
     return [];
   }
 }
 
 /**
- * The Culture page's albums, in page order.
- * @returns {Promise<{ title: string, photos: { id: string, title: string, src: string }[] }[]>}
+ * The Culture page's albums, in page order. Each photo's `src` is the original image (a /public
+ * path or the backend's upload URL), which the gallery loads through the image optimiser at the
+ * size it needs (lib/imageUrl.js); `width`/`height` are set when known.
+ * @returns {Promise<{ title: string, photos: { id: string, title: string, src: string, width?: number, height?: number }[] }[]>}
  */
 export async function getCultureAlbums() {
   const [siteAlbums, adminPhotos] = await Promise.all([getSiteAlbums(), getAdminPhotos()]);
