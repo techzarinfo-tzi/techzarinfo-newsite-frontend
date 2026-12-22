@@ -9,7 +9,7 @@ const SERVICES = {
     title: "Logistics Software Development Services",
     text: (
       <>
-        We are a logistics app development company focused on <strong className="font-semibold">road transport only</strong>.
+        We are a logistics app development company focused on road transport only.
         Whatever you need, we build it as a web application, a mobile app, or both.
       </>
     ),
