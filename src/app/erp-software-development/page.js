@@ -5,6 +5,7 @@ import ErpServices from "@/components/erp/ErpServices";
 import ErpFeaturesOrbit from "@/components/erp/ErpFeaturesOrbit";
 import ErpBenefits from "@/components/erp/ErpBenefits";
 import ErpCostEstimator from "@/components/erp/ErpCostEstimator";
+import ErpIndustries from "@/components/erp/ErpIndustries";
 import ErpTechnologies from "@/components/erp/ErpTechnologies";
 import ErpFaq from "@/components/erp/ErpFaq";
 import RevealEach from "@/components/common/RevealEach";
@@ -40,6 +41,7 @@ export default function ErpSoftwareDevelopmentPage() {
       <ErpFeaturesOrbit />
       <ErpBenefits />
       <ErpCostEstimator />
+      <ErpIndustries />
       <ErpTechnologies />
       <ErpFaq />
     </RevealEach>

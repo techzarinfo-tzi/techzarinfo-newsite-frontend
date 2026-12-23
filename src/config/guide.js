@@ -725,6 +725,11 @@ export const guideSteps = {
     mood: "point",
     text: "Four quick steps and our team will send you a personalized ERP cost estimate.",
   },
+  erpIndustries: {
+    side: "right",
+    mood: "wave",
+    text: "IT, manufacturing, real estate, construction and more. Hover or tap a card to see how ERP fits your industry!",
+  },
   erpTech: {
     side: "right",
     mood: "hop",

@@ -2,20 +2,19 @@ import Image from "next/image";
 import { DEMO_URL } from "@/config/demo";
 import LogisticsButton from "./LogisticsButton";
 import LeadForm from "./LeadForm";
+import HeroVideo from "./HeroVideo";
 
-// Full-bleed truck photo with the headline on a dark left-hand wash, and the lead form card
+// Full-bleed highway video (HeroVideo.js) with the headline on a dark left-hand wash, and the lead form card
 // overlapping its bottom edge (163px on desktop).
 export default function LogisticsHero() {
   return (
     <section id="transport-management-software" className="relative bg-[#f4f2ee] pb-[14px]">
       <div className="relative overflow-hidden xl:h-[880px]">
-        <Image
-          src="/logistics/hero.png"
-          alt="Semi truck driving on an open highway at sunset"
-          fill
-          preload
-          sizes="100vw"
-          className="object-cover object-[70%_center] lg:object-center"
+        <HeroVideo
+          src="/logistics/fleethero.mp4"
+          poster="/logistics/fleethero-poster.webp"
+          alt="Trucks and cars on a city highway leading to a skyline"
+          className="object-cover object-[60%_center] lg:object-center"
         />
         <div
           aria-hidden="true"
