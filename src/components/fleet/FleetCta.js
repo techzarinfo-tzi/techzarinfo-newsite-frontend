@@ -58,7 +58,9 @@ export default function FleetCta() {
     inFlight.current = true;
     setSending(true);
     setStatus(null);
-    try {
+    // Sent to the admin panel (website backend) and the CRM at the same time, independently: the
+    // request counts as sent when either one accepts it, so one being down never loses the lead.
+    const saveToAdmin = async () => {
       const res = await fetch(`${apiUrl}/contact-popup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -66,17 +68,26 @@ export default function FleetCta() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.status !== 1) throw new Error(body.message || body.errors?.[0]?.msg || FAILED);
-      // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails the form)
-      sendLeadToCrm({
-        name: lead.name,
-        email: lead.email,
-        phone: lead.phone,
-        requirement: lead.requirement,
-        source: SOURCE,
-        company: lead.company,
-        fleetSize: lead.fleetSize,
-        page: lead.page,
-      });
+    };
+    try {
+      const [admin, crmOk] = await Promise.all([
+        saveToAdmin().then(
+          () => ({ ok: true }),
+          (err) => ({ ok: false, err })
+        ),
+        sendLeadToCrm({
+          name: lead.name,
+          email: lead.email,
+          phone: lead.phone,
+          requirement: lead.requirement,
+          source: SOURCE,
+          company: lead.company,
+          fleetSize: lead.fleetSize,
+          page: lead.page,
+        }),
+      ]);
+      if (!admin.ok && !crmOk) throw admin.err;
+      if (!admin.ok) console.error("[Fleet] Not saved to the admin panel, but sent to the CRM:", admin.err);
       formRef.current?.reset();
       setStatus({ ok: true, text: "Thank you! Our team will send your free project estimate shortly." });
     } catch (err) {

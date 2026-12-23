@@ -38,7 +38,9 @@ export default function LeadForm({ layout = "inline", idPrefix = "lead" }) {
     const data = Object.fromEntries(new FormData(e.currentTarget));
     setSending(true);
     setStatus(null);
-    try {
+    // Sent to the admin panel (website backend) and the CRM at the same time, independently: the
+    // request counts as sent when either one accepts it, so one being down never loses the lead.
+    const saveToAdmin = async () => {
       const res = await fetch(`${apiUrl}/contact-popup`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -57,18 +59,27 @@ export default function LeadForm({ layout = "inline", idPrefix = "lead" }) {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok || body.status !== 1) throw new Error(body.message || body.errors?.[0]?.msg || FAILED);
-      // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails the form)
-      sendLeadToCrm({
-        name: data.name,
-        email: data.email,
-        phone: data.phone,
-        requirement: data.need,
-        source: "Logistics Landing Page",
-        startTime: data.timeline || "Not specified",
-        company: data.company,
-        fleetSize: data.fleet,
-        page: window.location.pathname,
-      });
+    };
+    try {
+      const [admin, crmOk] = await Promise.all([
+        saveToAdmin().then(
+          () => ({ ok: true }),
+          (err) => ({ ok: false, err })
+        ),
+        sendLeadToCrm({
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          requirement: data.need,
+          source: "Logistics Landing Page",
+          startTime: data.timeline || "Not specified",
+          company: data.company,
+          fleetSize: data.fleet,
+          page: window.location.pathname,
+        }),
+      ]);
+      if (!admin.ok && !crmOk) throw admin.err;
+      if (!admin.ok) console.error("[Logistics] Not saved to the admin panel, but sent to the CRM:", admin.err);
       formRef.current?.reset();
       setStatus({ ok: true, text: "Thank you! Our logistics team will contact you shortly." });
     } catch (err) {
