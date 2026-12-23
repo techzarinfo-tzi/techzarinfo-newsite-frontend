@@ -72,7 +72,9 @@ export default function ContactForm({ ref, live = true, onSent, idPrefix = "cu",
     const phone = `${dial}${String(data.phone).replace(/\D/g, "")}`;
     setSending(true);
     setError("");
-    try {
+    // Sent to the admin panel (website backend) and the CRM at the same time, independently: the
+    // enquiry counts as sent when either one accepts it, so one being down never loses the lead.
+    const saveToAdmin = async () => {
       const res = await fetch(`${apiUrl}/store-data`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -82,18 +84,30 @@ export default function ContactForm({ ref, live = true, onSent, idPrefix = "cu",
       if (!res.ok || body.status !== 1) {
         throw new Error(body.message || body.errors?.[0]?.msg || "We couldn't send your request, please try again later");
       }
-      // Saved to the admin panel; mirror it into the CRM in the background (never blocks or fails the form)
-      sendLeadToCrm({
-        name: data.name,
-        email: data.email,
-        phone,
-        requirement: data.service,
-        message: data.message,
-        country: data.country,
-        source: "Website Contact Form",
-        page: window.location.pathname,
-      });
-      onSent?.();
+    };
+    try {
+      const [admin, crmOk] = await Promise.all([
+        saveToAdmin().then(
+          () => ({ ok: true }),
+          (err) => ({ ok: false, err })
+        ),
+        sendLeadToCrm({
+          name: data.name,
+          email: data.email,
+          phone,
+          requirement: data.service,
+          message: data.message,
+          country: data.country,
+          source: "Website Contact Form",
+          page: window.location.pathname,
+        }),
+      ]);
+      if (admin.ok || crmOk) {
+        if (!admin.ok) console.error("[Contact] Not saved to the admin panel, but sent to the CRM:", admin.err);
+        onSent?.();
+        return;
+      }
+      throw admin.err;
     } catch (err) {
       setError(err instanceof TypeError ? "We couldn't send your request, please try again later" : err.message);
     } finally {

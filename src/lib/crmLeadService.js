@@ -84,7 +84,7 @@ export async function sendLeadToCrm(payload, { dedupeKey } = {}) {
   } catch (err) {
     // Let a later retry of the same lead through, since this one didn't reach the CRM
     recentLeads.delete(key);
-    console.error("[CRM] Lead was saved to the admin panel but could not be sent to the CRM:", err);
+    console.error("[CRM] Lead could not be sent to the CRM:", err);
     return false;
   }
 }
