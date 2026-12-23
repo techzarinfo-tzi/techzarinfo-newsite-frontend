@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Lora } from "next/font/google";
+import localFont from "next/font/local";
 import { Box, Layers, Rocket, Search, ShieldCheck, TrendingUp } from "lucide-react";
 
 // The AI page's process section, after the approach film: an antique parchment map (ship's wheel,
@@ -24,7 +24,16 @@ import { Box, Layers, Rocket, Search, ShieldCheck, TrendingUp } from "lucide-rea
 // centre (burnReveal).
 // Reduced motion: everything shown at once, no parallax.
 
-const lora = Lora({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], display: "swap" });
+// Lora (variable, weights 400 to 700, Latin), served from src/fonts rather than fetched from Google
+// at build time: Google sometimes answers build servers with font links next/font/google can't
+// read, which failed the production build.
+const lora = localFont({
+  src: [
+    { path: "../../fonts/lora-latin.woff2", weight: "400 700", style: "normal" },
+    { path: "../../fonts/lora-latin-italic.woff2", weight: "400 700", style: "italic" },
+  ],
+  display: "swap",
+});
 
 const BG = "/service/AI/map/journey-map.jpg";
 const DESIGN = { w: 1440, h: 811 };
