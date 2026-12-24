@@ -81,7 +81,7 @@ export default function LeadForm({ layout = "inline", idPrefix = "lead" }) {
       if (!admin.ok && !crmOk) throw admin.err;
       if (!admin.ok) console.error("[Logistics] Not saved to the admin panel, but sent to the CRM:", admin.err);
       formRef.current?.reset();
-      setStatus({ ok: true, text: "Thank you! Our logistics team will contact you shortly." });
+      setStatus({ ok: true, text: "Thank you! Our  team will contact you shortly." });
     } catch (err) {
       setStatus({ ok: false, text: err instanceof TypeError ? FAILED : err.message });
     } finally {

@@ -30,11 +30,24 @@ const videos = {
   },
 };
 
-const testimonial = {
-  name: "Adam smith",
-  role: "Co-Founder",
-  quote:
-    "Very polite customer service, extremely reliable, will answer your calls day and night, and will do the best to work with you and satisfy your needs.",
+// Each column's quote card carries the same client as that column's video
+const quotes = {
+  emily: {
+    name: "Emily Strotman",
+    role: "Marketing Manager, HRCS",
+    quote:
+      "From redesigning our website to managing SEO, their team has consistently demonstrated a strong understanding of our business needs.",
+  },
+  abdul: {
+    name: "Abdul",
+    role: "CEO & Founder, Rhoam",
+    quote: "More than just fintech app developers – a true technology partner who understands business.",
+  },
+  roland: {
+    name: "Roland Terris",
+    role: "Chief Visionary Officer, Networld & Gowolo Global Enterprises",
+    quote: "I highly recommend their software development services to businesses looking for excellence.",
+  },
 };
 
 function Stars() {
@@ -63,11 +76,11 @@ function Avatar({ size }) {
   );
 }
 
-function QuoteCard() {
+function QuoteCard({ testimonial }) {
   return (
     <div className="flex flex-col justify-between gap-5 rounded-2xl bg-[#D6E8FF] p-5 sm:p-6">
       <div>
-        <Stars />
+       
         <p className="mt-3 text-[14px] leading-[1.6] text-[#002148]/75 sm:text-[15px]">
           {testimonial.quote}
         </p>
@@ -87,16 +100,20 @@ function QuoteCard() {
 // their natural heights, which is why the quote card and video card swap order per column
 // rather than being forced into equal-height rows, matching the source design.
 const columns = [
-  ["quote", "emily"],
-  ["abdul", "quote"],
-  ["quote", "roland"],
+  { client: "emily", order: ["quote", "video"] },
+  { client: "abdul", order: ["video", "quote"] },
+  { client: "roland", order: ["quote", "video"] },
 ];
 
-function Column({ order }) {
+function Column({ client, order }) {
   return (
     <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6">
       {order.map((kind) =>
-        kind === "quote" ? <QuoteCard key={kind} /> : <TestimonialVideo key={kind} {...videos[kind]} />
+        kind === "quote" ? (
+          <QuoteCard key={kind} testimonial={quotes[client]} />
+        ) : (
+          <TestimonialVideo key={kind} {...videos[client]} />
+        )
       )}
     </div>
   );
@@ -110,8 +127,8 @@ export default function Testimonials() {
         <TestimonialsHeading />
 
         <div className="mt-16 grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-5 lg:mt-12 lg:gap-6">
-          {columns.map((order, i) => (
-            <Column key={i} order={order} />
+          {columns.map((col) => (
+            <Column key={col.client} {...col} />
           ))}
         </div>
       </div>

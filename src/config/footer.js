@@ -1,13 +1,7 @@
-const slug = (label) =>
-  label
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+import { productsMenu, servicesMenu } from "./navigation";
 
-// A plain label links to `${base}/${slug(label)}`; a { label, href } entry links to its own page
-const toLinks = (base, labels) =>
-  labels.map((entry) => (typeof entry === "string" ? { label: entry, href: `${base}/${slug(entry)}` } : entry));
-
+// The Services and Products columns list exactly what the navbar's Services and Products menus
+// list (config/navigation.js), so the two always stay in sync.
 export const footerColumns = [
   {
     id: "quick",
@@ -23,35 +17,12 @@ export const footerColumns = [
   {
     id: "services",
     title: "Services",
-    links: toLinks("/services", [
-      "Contract Staffing",
-      "Mobile App Development",
-      "Web Application Development",
-      "Digital Marketing Services",
-      "Robotics Process Automation",
-      // Same names and pages as the navbar's Services menu (config/navigation.js)
-      { label: "AI App Development", href: "/artificial-intelligence" },
-      "Internet Of Things",
-      { label: "Fintech Development", href: "/smart-digital-banking-solution" },
-      "Enterprises Software Solutions",
-      "Engineering Business Automation",
-    ]),
+    links: servicesMenu.groups.flatMap((g) => g.links),
   },
   {
     id: "products",
-    title: "Products & Services",
-    links: toLinks("/products", [
-      "FIELD REPORT",
-      "LMS",
-      "CMMS",
-      "SMS",
-      "SaaS App Development",
-      "E-Com App Development",
-      "Smart ERP Solutions",
-      "Custom CRM Solutions",
-      "Blockchain Development Services",
-      "Crypto Currency Exchange Development",
-    ]),
+    title: "Products",
+    links: productsMenu.items.map((item) => ({ label: item.name, href: item.href })),
   },
 ];
 
