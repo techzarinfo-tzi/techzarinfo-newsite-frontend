@@ -26,6 +26,9 @@ const PAGES = [
   { path: "/careers", priority: 0.7, changeFrequency: "weekly" },
   { path: "/contact-us", priority: 0.7 },
   { path: "/blogs", priority: 0.7, changeFrequency: "daily" },
+  // Legal
+  { path: "/privacy-policy", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 export default function sitemap() {
