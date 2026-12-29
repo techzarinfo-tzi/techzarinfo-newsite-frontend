@@ -2800,3 +2800,209 @@ body {
     transition: none !important;
   }
 }
+
+/* Blog post body (/blogs/<slug>): the article HTML from the backend, sanitized on the server. The
+   type and colours follow the legal pages' reading column (#002461 headings, #002148 text) and the
+   blog cards' blue (#0A50A5); scoped to .blog-content so nothing else on the site changes. */
+.blog-content {
+  color: rgb(0 33 72 / 0.82);
+  font-size: 16px;
+  line-height: 1.8;
+  overflow-wrap: break-word;
+}
+
+@media (width >= 40rem) {
+  .blog-content {
+    font-size: 17px;
+  }
+}
+
+.blog-content > :first-child {
+  margin-top: 0;
+}
+
+.blog-content :is(p, ul, ol, blockquote, figure, pre, .blog-table) {
+  margin-block: 1.1em;
+}
+
+.blog-content :is(h2, h3, h4, h5, h6) {
+  color: #002461;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 7rem;
+}
+
+.blog-content h2 {
+  margin-top: 2.2em;
+  margin-bottom: 0.7em;
+  font-size: 1.45em;
+}
+
+.blog-content h3 {
+  margin-top: 1.9em;
+  margin-bottom: 0.6em;
+  font-size: 1.25em;
+}
+
+.blog-content :is(h4, h5, h6) {
+  margin-top: 1.6em;
+  margin-bottom: 0.5em;
+  font-size: 1.08em;
+}
+
+@media (width >= 64rem) {
+  .blog-content h2 {
+    font-size: 1.6em;
+  }
+}
+
+.blog-content :is(strong, b) {
+  color: #002461;
+  font-weight: 600;
+}
+
+/* Headings are already bold; a <strong> inside one keeps the heading's weight */
+.blog-content :is(h2, h3, h4, h5, h6) :is(strong, b) {
+  font-weight: inherit;
+}
+
+.blog-content a {
+  color: #0a50a5;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.blog-content a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.blog-content a:focus-visible {
+  outline: 2px solid #0a50a5;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.blog-content :is(ul, ol) {
+  padding-left: 1.4em;
+}
+
+.blog-content ul {
+  list-style: disc;
+}
+
+.blog-content ol {
+  list-style: decimal;
+}
+
+.blog-content li {
+  margin-block: 0.4em;
+  padding-left: 0.2em;
+}
+
+.blog-content li::marker {
+  color: #0a50a5;
+}
+
+.blog-content li > :is(p, ul, ol) {
+  margin-block: 0.4em;
+}
+
+.blog-content blockquote {
+  border-left: 3px solid #0a50a5;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: #f3f9ff;
+  padding: 0.9em 1.2em;
+  color: #002461;
+}
+
+.blog-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+  border-radius: 1rem;
+}
+
+.blog-content figure {
+  margin-inline: 0;
+}
+
+.blog-content figcaption {
+  margin-top: 0.5em;
+  text-align: center;
+  font-size: 0.875em;
+  color: #64748b;
+}
+
+.blog-content hr {
+  margin-block: 2.5em;
+  border: 0;
+  border-top: 1px solid #dcedfc;
+}
+
+.blog-content :is(pre, code) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.blog-content pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: #f3f9ff;
+  padding: 1em 1.2em;
+}
+
+/* Tables: the wrapper (added on the server) scrolls sideways on its own, so a wide table never
+   widens the page. Cells keep a readable minimum width, which makes many-column tables scroll on
+   phones instead of squeezing every word onto its own line. */
+.blog-content .blog-table {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #dcedfc;
+  border-radius: 0.875rem;
+}
+
+.blog-content figure:has(> .blog-table) {
+  margin-block: 1.4em;
+}
+
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+
+.blog-content :is(th, td) {
+  min-width: 9rem;
+  padding: 0.7em 0.9em;
+  border-bottom: 1px solid #dcedfc;
+  vertical-align: top;
+  text-align: left;
+}
+
+.blog-content :is(th, td) + :is(th, td) {
+  border-left: 1px solid #dcedfc;
+}
+
+.blog-content tr:last-child > :is(th, td) {
+  border-bottom: 0;
+}
+
+/* Most stored tables have no <thead>: their first row is the header */
+.blog-content :is(thead th, thead td, table > tbody:first-child > tr:first-child > td) {
+  background: #e2f1ff;
+  color: #002461;
+  font-weight: 600;
+}
+
+.blog-content :is(th, td) > :is(p, ul, ol):first-child {
+  margin-top: 0;
+}
+
+.blog-content :is(th, td) > :is(p, ul, ol):last-child {
+  margin-bottom: 0;
+}

@@ -31,7 +31,7 @@ function pageItems(page, totalPages) {
 // Frosted-glass card: a translucent white panel with a light blur over the section's soft blue
 // backdrop, a hairline white border and a blue-tinted shadow that deepens as the card lifts on
 // hover. Titles are stored lowercase; first-letter:uppercase shows them in sentence case.
-function BlogCard({ post }) {
+export function BlogCard({ post }) {
   const [imageFailed, setImageFailed] = useState(false);
   const meta = [post.type, post.date].filter(Boolean).join(" · ");
   return (

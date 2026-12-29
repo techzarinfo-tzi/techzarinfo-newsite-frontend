@@ -1,7 +1,9 @@
 import { siteConfig } from "@/config/site";
+import { getPosts, postPath } from "@/lib/blog";
 
 // Every public page, for search engines (/sitemap.xml). /demo-booked is left out: it is a
-// Calendly redirect target marked noindex. Add new pages here as they are created.
+// Calendly redirect target marked noindex. Add new pages here as they are created. Blog posts are
+// added from the backend.
 const PAGES = [
   { path: "", priority: 1, changeFrequency: "weekly" },
   // Services
@@ -31,12 +33,44 @@ const PAGES = [
   { path: "/terms-and-conditions", priority: 0.3, changeFrequency: "yearly" },
 ];
 
-export default function sitemap() {
+// Rebuilt at most every 5 minutes, like the blog listing it reads
+export const revalidate = 300;
+
+// Next writes each url into the XML as is, and a few slugs contain "&" (which would make the whole
+// sitemap invalid XML), so the characters XML reserves are escaped here
+const xmlEscape = (text) =>
+  text.replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;" })[ch]);
+
+// Only what the sitemap needs from each post
+const toEntry = (post) => ({ slug: post.slug, updatedAt: post.updatedAt || post.createdAt });
+
+export default async function sitemap() {
   const lastModified = new Date();
-  return PAGES.map(({ path, priority, changeFrequency = "monthly" }) => ({
+  const pages = PAGES.map(({ path, priority, changeFrequency = "monthly" }) => ({
     url: `${siteConfig.url}${path}`,
     lastModified,
     changeFrequency,
     priority,
   }));
+
+  // getPosts never throws: if the backend is down the sitemap still lists every page above
+  let posts = [];
+  try {
+    posts = await getPosts(toEntry);
+  } catch {
+    posts = [];
+  }
+  const blogPosts = posts
+    .filter((post) => post.slug)
+    .map((post) => {
+      const updated = new Date(post.updatedAt);
+      return {
+        url: xmlEscape(`${siteConfig.url}${postPath(post.slug)}`),
+        ...(Number.isNaN(updated.getTime()) ? {} : { lastModified: updated }),
+        changeFrequency: "monthly",
+        priority: 0.6,
+      };
+    });
+
+  return [...pages, ...blogPosts];
 }
