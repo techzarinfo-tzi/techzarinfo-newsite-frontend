@@ -2,6 +2,11 @@
 // public address; images are loaded by the browser from its /uploads folder, so it must be public.
 export const apiUrl = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
+// Cache tag on every blog fetch. The backend calls /api/revalidate with it when an admin
+// creates, edits or deletes a post, so the change shows on the next page load; the revalidate
+// times stay as a fallback.
+export const POSTS_TAG = "posts";
+
 const POST_LIMIT = 100; // the backend's largest page
 const MAX_PAGES = 50; // safety stop: up to 5,000 posts
 
@@ -42,7 +47,7 @@ export async function getPosts(toItem = toCard) {
     const readPage = async(page, live) => {
         const res = await fetch(
             `${apiUrl}/get-post/${POST_LIMIT}/${page}/all`,
-            live ? { cache: "no-store" } : { next: { revalidate: 300 } }
+            live ? { cache: "no-store" } : { next: { revalidate: 300, tags: [POSTS_TAG] } }
         );
         if (!res.ok) return null;
         const data = await res.json();
@@ -77,7 +82,7 @@ export const postHref = (post) => postPath(post.slug);
 // says the post does not exist (404). Anything else that fails (rate limit, server error, network)
 // throws, so a temporary API problem is never cached as a missing page.
 export async function getPost(slug) {
-    const res = await fetch(`${apiUrl}/get-post/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
+    const res = await fetch(`${apiUrl}/get-post/${encodeURIComponent(slug)}`, { next: { revalidate: 300, tags: [POSTS_TAG] } });
     if (res.status === 404) return null;
     if (!res.ok) throw new Error(`Blog post "${slug}" could not be loaded: HTTP ${res.status}`);
     const post = await res.json();
@@ -94,7 +99,7 @@ export async function getPost(slug) {
 // mean the post doesn't exist.
 async function findInListing(slug) {
     for (let page = 1; page <= MAX_PAGES; page++) {
-        const res = await fetch(`${apiUrl}/get-post/${POST_LIMIT}/${page}/all`, { next: { revalidate: 300 } });
+        const res = await fetch(`${apiUrl}/get-post/${POST_LIMIT}/${page}/all`, { next: { revalidate: 300, tags: [POSTS_TAG] } });
         if (!res.ok) throw new Error(`Blog listing page ${page} could not be loaded: HTTP ${res.status}`);
         const data = await res.json();
         if (!Array.isArray(data)) throw new Error(`Blog listing page ${page} was not a list of posts`);
@@ -112,7 +117,7 @@ export async function getRelatedPosts(post, count = 3) {
     const read = async (type) => {
         try {
             const res = await fetch(`${apiUrl}/get-post/${count + 1}/1/${encodeURIComponent(type)}`, {
-                next: { revalidate: 300 },
+                next: { revalidate: 300, tags: [POSTS_TAG] },
             });
             const data = res.ok ? await res.json() : [];
             return Array.isArray(data) ? data : [];

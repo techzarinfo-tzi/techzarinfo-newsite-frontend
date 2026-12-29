@@ -16,6 +16,10 @@ import { apiUrl } from "@/lib/blog";
 // newly published photo shows up shortly after. An unreachable backend just leaves out the admin
 // photos instead of failing the page.
 
+// Cache tag the backend revalidates (via /api/revalidate) when a photo is added, edited or
+// deleted, so the change shows on the next page load; the minute below stays as a fallback.
+export const CULTURE_TAG = "culture";
+
 const CULTURE_DIR = path.join(process.cwd(), "public", "culture");
 const IMAGE_EXT = /\.(jpe?g|png|webp|gif|avif)$/i;
 
@@ -191,7 +195,7 @@ async function getSiteAlbums() {
 
 async function getAdminPhotos() {
   try {
-    const res = await fetch(`${apiUrl}/get-culture`, { next: { revalidate: 60 } });
+    const res = await fetch(`${apiUrl}/get-culture`, { next: { revalidate: 60, tags: [CULTURE_TAG] } });
     if (!res.ok) return [];
     const data = await res.json();
     if (!Array.isArray(data)) return [];

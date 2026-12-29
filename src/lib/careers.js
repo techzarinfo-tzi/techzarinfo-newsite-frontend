@@ -4,6 +4,9 @@ import { apiUrl } from "./blog";
 // "Job Openings" page edits. Each response is cached for a minute, so a job posted, edited or
 // deleted in the admin panel shows on the Careers page within about a minute, without a rebuild.
 export const CAREERS_REVALIDATE = 60;
+// Cache tag the backend revalidates (via /api/revalidate) when an opening is created, edited or
+// deleted, so the change shows on the next page load instead of after the minute above.
+export const CAREERS_TAG = "careers";
 
 // The careers inbox listed in the footer (src/config/footer.js) and the HR phone line, shown in the
 // "Share Your Resume" banner.
@@ -106,7 +109,7 @@ const toCard = (job) => ({
 // instead of failing the page.
 export async function getOpenings() {
   try {
-    const res = await fetch(`${apiUrl}/get-careers`, { next: { revalidate: CAREERS_REVALIDATE } });
+    const res = await fetch(`${apiUrl}/get-careers`, { next: { revalidate: CAREERS_REVALIDATE, tags: [CAREERS_TAG] } });
     if (!res.ok) return [];
     const data = await res.json();
     return Array.isArray(data) ? data.map(toCard).filter((job) => job.title) : [];
