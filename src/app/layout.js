@@ -1,5 +1,6 @@
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/config/site";
+import GoogleTagManager from "@/components/common/GoogleTagManager";
 import Navbar from "@/components/layout/Navbar";
 import Testimonials from "@/components/layout/Testimonials";
 import AiGuide from "@/components/layout/AiGuide";
@@ -105,6 +106,7 @@ export default function RootLayout({ children }) {
       className={`${plusJakartaSans.variable} ${plusJakartaSansItalic.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
+        <GoogleTagManager />
         <StructuredData />
         <Navbar />
         {children}

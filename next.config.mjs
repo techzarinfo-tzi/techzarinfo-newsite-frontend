@@ -1,5 +1,6 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { legacyRedirects } from "./src/config/legacyRedirects.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -32,7 +33,7 @@ const nextConfig = {
   },
   // The Contact Us page moved from /contact to /contact-us; keep old links and bookmarks working
   async redirects() {
-    return [{ source: "/contact", destination: "/contact-us", permanent: true }];
+    return [{ source: "/contact", destination: "/contact-us", permanent: true }, ...legacyRedirects];
   },
   turbopack: {
     root: __dirname,
