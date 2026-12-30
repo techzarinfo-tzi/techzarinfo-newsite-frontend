@@ -1,25 +1,16 @@
-import Script from "next/script";
-
-// Google Tag Manager, the same container as the previous site. Set NEXT_PUBLIC_GTM_ID in .env
-// (it is baked in at build time). Unset, as in local development, nothing is loaded.
-const gtmId = (process.env.NEXT_PUBLIC_GTM_ID || "").trim();
+// Google Tag Manager, exactly as given by the SEO team (do not change it). Rendered inside <head>
+// by the root layout (app/layout.js), so it is on every page.
+const GTM_INIT = `
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+`;
 
 export default function GoogleTagManager() {
-  if (!/^GTM-[A-Z0-9]+$/.test(gtmId)) return null;
   return (
     <>
-      <noscript>
-        <iframe
-          src={`https://www.googletagmanager.com/ns.html?id=${gtmId}`}
-          height="0"
-          width="0"
-          style={{ display: "none", visibility: "hidden" }}
-          title="Google Tag Manager"
-        />
-      </noscript>
-      <Script id="google-tag-manager" strategy="afterInteractive">
-        {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`}
-      </Script>
+      <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W78T82Q"></script>
+      <script dangerouslySetInnerHTML={{ __html: GTM_INIT }} />
     </>
   );
 }

@@ -58,6 +58,7 @@ const SERVICES = {
   ],
 };
 
-export default function FleetServices() {
-  return <FeatureDriveSection {...SERVICES} guide="fleetServices" label="Logistics software development services" />;
+// heading / features default to the main fleet page's; other fleet pages pass their own.
+export default function FleetServices({ heading = SERVICES.heading, features = SERVICES.features }) {
+  return <FeatureDriveSection heading={heading} features={features} guide="fleetServices" label="Logistics software development services" />;
 }

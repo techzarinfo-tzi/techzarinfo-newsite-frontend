@@ -92,7 +92,8 @@ const offsetOf = (i, active) => {
   return d;
 };
 
-export default function FleetAudience() {
+// title / subtitle default to the main fleet page's; other fleet pages pass their own.
+export default function FleetAudience({ title = "Who we build for", subtitle = "Build for every player in the Logistics Ecosystem" }) {
   const [active, setActive] = useState(START);
   const [jumped, setJumped] = useState(() => new Set());
   const [drag, setDrag] = useState(0);
@@ -215,17 +216,17 @@ export default function FleetAudience() {
           id="fleet-audience-title"
           className="text-[28px] font-medium leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]"
         >
-          Who we build for
+          {title}
         </h2>
         <p className="mx-auto mt-2 max-w-[36em] text-[15px] leading-snug text-[#002461] sm:text-[17px]">
-          Build for every player in the Logistics Ecosystem
+          {subtitle}
         </p>
       </div>
 
       <div
         role="region"
         aria-roledescription="carousel"
-        aria-label="Who we build for"
+        aria-label={typeof title === "string" ? title : "Who we build for"}
         tabIndex={0}
         className="fa-stage relative mx-auto mt-8 touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-[#1559e0]/40 sm:mt-12"
         onKeyDown={onKeyDown}

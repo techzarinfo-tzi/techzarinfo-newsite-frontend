@@ -209,9 +209,11 @@ export default function FeatureDriveSection({ features, guide, label, heading })
             >
               {heading.title}
             </h2>
-            <p className="mx-auto mt-3 max-w-[48rem] text-[15px] leading-snug text-[#1d2f63] sm:text-[17px] lg:text-[clamp(16px,1.25vw,18px)]">
-              {heading.text}
-            </p>
+            {heading.text && (
+              <p className="mx-auto mt-3 max-w-[48rem] text-[15px] leading-snug text-[#1d2f63] sm:text-[17px] lg:text-[clamp(16px,1.25vw,18px)]">
+                {heading.text}
+              </p>
+            )}
           </div>
         )}
 

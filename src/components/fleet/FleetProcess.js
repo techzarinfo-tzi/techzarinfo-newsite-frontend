@@ -31,6 +31,7 @@ const steps = [
   },
 ];
 
-export default function FleetProcess() {
-  return <RoadmapSection guide="fleetProcess" title="Our development process" content={steps} />;
+// title / steps default to the main fleet page's; other fleet pages pass their own.
+export default function FleetProcess({ title = "Our development process", content = steps }) {
+  return <RoadmapSection guide="fleetProcess" title={title} content={content} />;
 }

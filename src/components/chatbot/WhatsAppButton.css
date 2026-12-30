@@ -1,0 +1,41 @@
+/* Floating WhatsApp button: a 48px circle 12px above the 48px chat launcher, in the same
+   right-hand column (see .chat-launcher in ChatWidget.css). Below the chat dialog (z 70). */
+.wa-button {
+  position: fixed;
+  z-index: 60;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(16px, calc(env(safe-area-inset-bottom) + 8px)) + 60px);
+  display: flex;
+  width: 48px;
+  height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3be47a, #1da851);
+  color: #fff;
+  box-shadow: 0 10px 20px -8px rgba(18, 140, 70, 0.7);
+  outline: 3px solid rgba(255, 255, 255, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.wa-button:hover {
+  transform: scale(1.05);
+}
+
+.wa-button:focus-visible {
+  outline: 2px solid #25d366;
+  outline-offset: 3px;
+}
+
+@media (min-width: 640px) and (min-height: 540px) {
+  .wa-button {
+    right: 24px;
+    bottom: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-button {
+    transition: none;
+  }
+}

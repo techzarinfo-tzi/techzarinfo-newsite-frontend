@@ -16,7 +16,8 @@ const ROWS = [
   { icon: Handshake, feature: "Ownership", shelf: "Subscription", custom: "Your product and your data" },
 ];
 
-export default function FleetComparison() {
+// title / rows default to the main fleet page's; other fleet pages pass their own.
+export default function FleetComparison({ title = "Why custom-built instead of off-the-shelf", rows = ROWS }) {
   return (
     <section
       data-guide="fleetComparison"
@@ -27,7 +28,7 @@ export default function FleetComparison() {
         id="fleet-comparison-title"
         className="mx-auto max-w-[22em] text-center text-[28px] font-medium leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]"
       >
-        Why custom-built instead of off-the-shelf
+        {title}
       </h2>
 
       <div className="mx-auto mt-10 max-w-[960px] rounded-[24px] border border-[#bcd4f8] bg-linear-to-b from-[#c8dcfd] via-[#e4eeff] to-white/40 px-3 pt-6 pb-6 sm:mt-12 sm:px-12 sm:pt-8 sm:pb-12">
@@ -48,9 +49,9 @@ export default function FleetComparison() {
             </tr>
           </thead>
           <tbody className="max-sm:grid max-sm:gap-3">
-            {ROWS.map(({ icon: Icon, feature, shelf, custom }, i) => {
+            {rows.map(({ icon: Icon, feature, shelf, custom }, i) => {
               const first = i === 0;
-              const last = i === ROWS.length - 1;
+              const last = i === rows.length - 1;
               // Desktop: one white block with hairlines between rows, rounded at its outer corners
               // (the top-right stays square under the blue tab)
               const cell = `bg-white sm:border-b sm:border-[#e3ecfa] ${last ? "sm:border-b-0" : ""}`;

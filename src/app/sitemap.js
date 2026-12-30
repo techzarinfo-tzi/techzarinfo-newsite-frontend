@@ -23,6 +23,7 @@ const PAGES = [
   { path: "/school-management-system-software", priority: 0.9 },
   { path: "/transport-management-software", priority: 0.9 },
   { path: "/fleet-management-software-development", priority: 0.9 },
+  { path: "/fleet-management-software-development-in-malaysia", priority: 0.8 },
   // Company
   { path: "/about", priority: 0.7 },
   { path: "/careers", priority: 0.7, changeFrequency: "weekly" },

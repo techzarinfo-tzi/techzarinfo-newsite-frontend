@@ -14,7 +14,12 @@ const POINTS = [
   { icon: CircleDollarSign, title: "Clear pricing", text: "Clear pricing and full ownership of your data" },
 ];
 
-export default function FleetChecklist() {
+// title / intro / points default to the main fleet page's; other fleet pages pass their own.
+export default function FleetChecklist({
+  title = "How to choose the best transport management system",
+  intro = "Comparing the best transport management systems or the best vehicle fleet management software? Check these",
+  points = POINTS,
+}) {
   return (
     <section
       data-guide="fleetChecklist"
@@ -36,15 +41,15 @@ export default function FleetChecklist() {
           id="fleet-checklist-title"
           className="mx-auto max-w-[17em] text-[28px] font-medium leading-[1.2] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]"
         >
-          How to choose the best transport management system
+          {title}
         </h2>
         <p className="mx-auto mt-3 max-w-[34em] text-[15px] leading-snug text-[#002461] sm:text-[17px]">
-          Comparing the best transport management systems or the best vehicle fleet management software? Check these
+          {intro}
         </p>
       </div>
 
       <ul className="mx-auto mt-10 grid max-w-[880px] gap-4 sm:mt-12 sm:grid-cols-2 sm:gap-x-7 sm:gap-y-8">
-        {POINTS.map(({ icon: Icon, title, text }) => (
+        {points.map(({ icon: Icon, title, text }) => (
           <li
             key={title}
             className="flex items-center gap-4 rounded-xl border border-[#cfe2fb] bg-[#eef5ff] p-2.5 pr-4 transition-[translate,box-shadow] duration-300 [@media(hover:hover)]:hover:-translate-y-0.5 [@media(hover:hover)]:hover:shadow-[0_12px_28px_-18px_rgba(0,36,97,0.45)] motion-reduce:transition-none"

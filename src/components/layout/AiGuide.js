@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { guideSteps, guideAvoidPaths } from "@/config/guide";
@@ -18,8 +18,12 @@ export default function AiGuide() {
   const bubbleRef = useRef(null);
   const textRef = useRef(null);
   const pathname = usePathname();
+  // The × hides the guide on this page only: it is back after a refresh or on the next page
+  const [closedOn, setClosedOn] = useState(null);
+  const closed = closedOn === pathname;
 
   useEffect(() => {
+    if (closed) return;
     const root = rootRef.current;
     const bot = botRef.current;
     const bubble = bubbleRef.current;
@@ -546,14 +550,21 @@ export default function AiGuide() {
       bot.removeEventListener("lostpointercapture", onUp);
       root.classList.remove("is-dragging");
     };
-  }, [pathname]);
+  }, [pathname, closed]);
+
+  if (closed) return null;
 
   return (
-    <div ref={rootRef} className="ai-guide is-left" aria-hidden="true">
+    <div ref={rootRef} className="ai-guide is-left">
       <div ref={bubbleRef} className="ai-guide__bubble">
-        <p ref={textRef} />
+        <p ref={textRef} aria-hidden="true" />
+        <button type="button" className="ai-guide__close" aria-label="Hide the AI guide" onClick={() => setClosedOn(pathname)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
       </div>
-      <div ref={botRef} className="ai-guide__bot">
+      <div ref={botRef} className="ai-guide__bot" aria-hidden="true">
         <Image
           src="/ai-guide.webp"
           alt=""

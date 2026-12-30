@@ -5,6 +5,7 @@ import Navbar from "@/components/layout/Navbar";
 import Testimonials from "@/components/layout/Testimonials";
 import AiGuide from "@/components/layout/AiGuide";
 import ChatWidget from "@/components/chatbot/ChatWidget";
+import WhatsAppButton from "@/components/chatbot/WhatsAppButton";
 import ContactUsSection from "@/components/layout/ContactUsSection";
 import Footer from "@/components/layout/Footer";
 import BottomBlur from "@/components/layout/BottomBlur";
@@ -105,8 +106,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${plusJakartaSans.variable} ${plusJakartaSansItalic.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <head>
         <GoogleTagManager />
+      </head>
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <StructuredData />
         <Navbar />
         {children}
@@ -122,6 +125,7 @@ export default function RootLayout({ children }) {
         <Footer />
         <BottomBlur />
         <AiGuide />
+        <WhatsAppButton />
         <ChatWidget />
       </body>
     </html>

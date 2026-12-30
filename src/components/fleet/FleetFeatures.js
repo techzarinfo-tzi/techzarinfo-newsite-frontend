@@ -16,7 +16,8 @@ const FEATURES = [
   { icon: CircleAlert, label: "Custom Reports" },
 ];
 
-export default function FleetFeatures() {
+// title / features default to the main fleet page's; other fleet pages pass their own.
+export default function FleetFeatures({ title = "Features we can build into your system", features = FEATURES }) {
   return (
     <section
       data-guide="fleetFeatures"
@@ -27,7 +28,7 @@ export default function FleetFeatures() {
         id="fleet-features-title"
         className="mx-auto max-w-[22em] text-center text-[28px] font-medium leading-[1.25] tracking-tight text-balance text-[#002461] sm:text-[34px] lg:text-[40px]"
       >
-        Features we can build into your system
+        {title}
       </h2>
 
       <div className="mx-auto mt-10 grid max-w-[1240px] items-center gap-10 sm:mt-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-8">
@@ -36,7 +37,7 @@ export default function FleetFeatures() {
         </div>
 
         <ul className="mx-auto grid w-full max-w-[560px] gap-3 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-5" aria-label="Features">
-          {FEATURES.map(({ icon: Icon, label }) => (
+          {features.map(({ icon: Icon, label }) => (
             <li
               key={label}
               className="flex items-center gap-3 rounded-xl border border-[#cfe2fb] bg-linear-to-b from-white to-[#f1f7ff] px-4 py-3 text-[15px] leading-snug text-[#0d1f4d] shadow-[0_6px_18px_-14px_rgba(0,36,97,0.35)]"
